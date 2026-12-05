@@ -170,6 +170,17 @@ alter table public.enquiries enable row level security;
 alter table public.wishlist enable row level security;
 alter table public.newsletter_subscribers enable row level security;
 
+-- Explicit table privileges (RLS policies below still decide which rows).
+grant usage on schema public to anon, authenticated;
+grant select on public.destinations, public.tours, public.testimonials, public.posts to anon, authenticated;
+grant insert, update, delete on public.destinations, public.tours, public.testimonials, public.posts to authenticated;
+grant insert on public.enquiries, public.newsletter_subscribers to anon, authenticated;
+grant select, update, delete on public.enquiries to authenticated;
+grant select on public.newsletter_subscribers to authenticated;
+grant select, insert, delete on public.wishlist to authenticated;
+grant select on public.profiles to authenticated;
+revoke all on public.app_config from anon, authenticated;
+
 -- app_config: no policies → no client access.
 
 -- profiles
