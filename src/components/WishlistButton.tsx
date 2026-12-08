@@ -2,11 +2,26 @@
 
 import { Heart } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { getBrowserClient } from "@/lib/supabase/browser";
 import { toggleWishlist } from "@/app/actions/site";
 
-export function WishlistButton({ tourId, path, initial }: { tourId: string; path: string; initial: boolean }) {
-  const [saved, setSaved] = useState(initial);
+export function WishlistButton({ tourId, path }: { tourId: string; path: string }) {
+  const [saved, setSaved] = useState(false);
+  useEffect(() => {
+    const supabase = getBrowserClient();
+    let active = true;
+    (async () => {
+      const { data } = await supabase.auth.getSession();
+      const user = data.session?.user;
+      if (!user) return;
+      const { data: row } = await supabase.from("wishlist").select("tour_id").eq("user_id", user.id).eq("tour_id", tourId).maybeSingle();
+      if (active) setSaved(Boolean(row));
+    })();
+    return () => {
+      active = false;
+    };
+  }, [tourId]);
   const [pending, start] = useTransition();
   const router = useRouter();
   return (

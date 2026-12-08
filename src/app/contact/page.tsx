@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { EnquiryForm } from "@/components/EnquiryForm";
-import { getSession } from "@/lib/data";
 import { SITE, whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Contact" };
@@ -14,8 +13,9 @@ const DETAILS = [
   { icon: Clock, label: "Hours", value: "Open every day · 24/7 support for travellers" },
 ];
 
-export default async function ContactPage() {
-  const session = await getSession();
+export const revalidate = 300;
+
+export default function ContactPage() {
   return (
     <>
       <PageHero title="Let's plan your trip" subtitle="Tell us where you'd like to go. We usually reply within a few hours." crumbs={[{ label: "Contact" }]} />
@@ -39,7 +39,7 @@ export default async function ContactPage() {
         <div className="rounded-3xl border border-sand-deep bg-white p-8 shadow-[0_10px_40px_-20px_rgba(14,36,51,0.3)]">
           <h2 className="font-display text-3xl font-semibold">Send us a message</h2>
           <div className="mt-6">
-            <EnquiryForm defaultName={session?.profile?.full_name ?? ""} defaultEmail={session?.email ?? ""} />
+            <EnquiryForm />
           </div>
         </div>
       </div>

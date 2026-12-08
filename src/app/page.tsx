@@ -24,6 +24,9 @@ import { SectionHeading } from "@/components/SectionHeading";
 import { TourCard } from "@/components/TourCard";
 import { DestinationCard } from "@/components/DestinationCard";
 
+// Pre-built and refreshed every 5 minutes (admin edits refresh it at once).
+export const revalidate = 300;
+
 const IMG = "https://travelwithbhawani.com/wp-content/uploads/2025/02";
 const HERO_IMAGE = `${IMG}/har-ki-pauri-haridwar-uttarakhand.jpg`;
 const ABOUT_IMAGE = `${IMG}/kedarnath-scaled.jpg`;

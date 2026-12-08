@@ -5,6 +5,9 @@ import { formatDate } from "@/lib/format";
 import { PageHero } from "@/components/PageHero";
 import { SafeImage } from "@/components/SafeImage";
 
+// Pre-built and refreshed every 5 minutes (admin edits refresh it at once).
+export const revalidate = 300;
+
 export const metadata: Metadata = { title: "Travel blog" };
 
 export default async function BlogPage() {

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { Mail, Phone, UserRound } from "lucide-react";
-import { getSession } from "@/lib/data";
+import { Mail, Phone } from "lucide-react";
+import { AuthLink } from "./AuthLink";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { SITE, whatsappLink } from "@/lib/site";
@@ -15,12 +15,7 @@ const LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export async function SiteHeader() {
-  const session = await getSession();
-  const isAdmin = session?.profile?.role === "admin";
-  const authLink = session
-    ? { href: isAdmin ? "/admin" : "/account", label: isAdmin ? "Admin" : "My account" }
-    : { href: "/login", label: "Sign in" };
+export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40">
@@ -44,12 +39,10 @@ export async function SiteHeader() {
             ))}
           </nav>
           <div className="hidden items-center gap-3 lg:flex">
-            <Link href={authLink.href} className="flex items-center gap-2 font-semibold text-ink hover:text-lagoon">
-              <UserRound size={18} /> {authLink.label}
-            </Link>
+            <AuthLink />
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Plan a trip</a>
           </div>
-          <MobileMenu links={LINKS} authLink={authLink} />
+          <MobileMenu links={LINKS} />
         </div>
       </div>
     </header>

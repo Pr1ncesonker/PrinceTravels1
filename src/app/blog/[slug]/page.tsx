@@ -5,6 +5,14 @@ import { getPostBySlug } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { PageHero } from "@/components/PageHero";
 
+// Pre-built and refreshed every 5 minutes (admin edits refresh it at once).
+export const revalidate = 300;
+
+// Build each page on its first visit, then keep it cached.
+export function generateStaticParams() {
+  return [];
+}
+
 type Params = Promise<{ slug: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

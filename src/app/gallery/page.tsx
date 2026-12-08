@@ -3,6 +3,9 @@ import { PageHero } from "@/components/PageHero";
 import { SafeImage } from "@/components/SafeImage";
 import { getDestinations, getTours } from "@/lib/data";
 
+// Pre-built and refreshed every 5 minutes (admin edits refresh it at once).
+export const revalidate = 300;
+
 export const metadata: Metadata = { title: "Gallery", description: "Photos from our Chardham, Uttarakhand and Himachal trips." };
 
 export default async function GalleryPage() {

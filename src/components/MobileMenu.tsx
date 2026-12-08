@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import { useAuthLink } from "./useAuthLink";
 
-export function MobileMenu({ links, authLink }: { links: { href: string; label: string }[]; authLink: { href: string; label: string } }) {
+export function MobileMenu({ links }: { links: { href: string; label: string }[] }) {
   const [open, setOpen] = useState(false);
+  const authLink = useAuthLink();
   return (
     <div className="lg:hidden">
       <button aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="grid size-10 place-items-center rounded-full bg-ink text-white">

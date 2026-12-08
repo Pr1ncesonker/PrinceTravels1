@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check, Clock, Gauge, MapPin, Users, X } from "lucide-react";
-import { getSession, getTourBySlug, getTours } from "@/lib/data";
-import { createClient } from "@/lib/supabase/server";
+import { getTourBySlug, getTours } from "@/lib/data";
 import { formatDuration, formatPrice } from "@/lib/format";
 import { whatsappLink } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
@@ -14,6 +13,14 @@ import { TourCard } from "@/components/TourCard";
 
 type Params = Promise<{ slug: string }>;
 
+// Pre-built and refreshed every 5 minutes (admin edits refresh it at once).
+export const revalidate = 300;
+
+// Build each page on its first visit, then keep it cached.
+export function generateStaticParams() {
+  return [];
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const tour = await getTourBySlug((await params).slug);
   return { title: tour?.title ?? "Tour", description: tour?.summary ?? undefined };
@@ -24,13 +31,6 @@ export default async function TourPage({ params }: { params: Params }) {
   const tour = await getTourBySlug(slug);
   if (!tour) notFound();
 
-  const session = await getSession();
-  let saved = false;
-  if (session) {
-    const supabase = await createClient();
-    const { data } = await supabase!.from("wishlist").select("tour_id").eq("user_id", session.userId).eq("tour_id", tour.id).maybeSingle();
-    saved = Boolean(data);
-  }
   const related = (await getTours({ category: tour.category }, 4)).filter((t) => t.id !== tour.id).slice(0, 3);
 
   const facts = [
@@ -168,12 +168,10 @@ export default async function TourPage({ params }: { params: Params }) {
               <EnquiryForm
                 compact
                 tourId={tour.id}
-                defaultName={session?.profile?.full_name ?? ""}
-                defaultEmail={session?.email ?? ""}
               />
             </div>
           </div>
-          <WishlistButton tourId={tour.id} path={`/tours/${tour.slug}`} initial={saved} />
+          <WishlistButton tourId={tour.id} path={`/tours/${tour.slug}`} />
         </aside>
       </div>
 

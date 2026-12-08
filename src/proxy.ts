@@ -35,6 +35,8 @@ export async function proxy(request: NextRequest) {
   return response;
 }
 
+// Only signed-in areas need the session refreshed on the server. Public pages
+// are pre-built, and the browser keeps its own session fresh.
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
+  matcher: ["/account/:path*", "/admin/:path*", "/login", "/signup"],
 };

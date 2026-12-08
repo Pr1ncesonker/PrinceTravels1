@@ -6,6 +6,9 @@ import { SafeImage } from "@/components/SafeImage";
 import { SectionHeading } from "@/components/SectionHeading";
 import { FLEET, SITE, whatsappLink } from "@/lib/site";
 
+// Pre-built and refreshed every 5 minutes (admin edits refresh it at once).
+export const revalidate = 300;
+
 export const metadata: Metadata = {
   title: "About us",
   description: "Shree Yatraa by Bhawani Travels — over 11 years of Chardham, Uttarakhand and Himachal trips from Haridwar.",

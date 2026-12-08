@@ -3,6 +3,9 @@ import { getDestinations } from "@/lib/data";
 import { PageHero } from "@/components/PageHero";
 import { DestinationCard } from "@/components/DestinationCard";
 
+// Pre-built and refreshed every 5 minutes (admin edits refresh it at once).
+export const revalidate = 300;
+
 export const metadata: Metadata = { title: "Destinations" };
 
 export default async function DestinationsPage() {
