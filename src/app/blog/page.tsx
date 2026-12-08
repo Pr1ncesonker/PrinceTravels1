@@ -5,13 +5,13 @@ import { formatDate } from "@/lib/format";
 import { PageHero } from "@/components/PageHero";
 import { SafeImage } from "@/components/SafeImage";
 
-export const metadata: Metadata = { title: "Travel journal" };
+export const metadata: Metadata = { title: "Travel blog" };
 
 export default async function BlogPage() {
   const posts = await getPosts();
   return (
     <>
-      <PageHero title="Travel journal" subtitle="Guides, packing lists and stories from the road." crumbs={[{ label: "Journal" }]} />
+      <PageHero title="Travel blog" subtitle="Yatra tips, packing lists and guides for Uttarakhand." crumbs={[{ label: "Blog" }]} />
       <div className="container-x grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-3">
         {posts.map((p) => (
           <Link key={p.id} href={`/blog/${p.slug}`} className="group">

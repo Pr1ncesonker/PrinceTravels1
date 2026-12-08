@@ -1,163 +1,62 @@
--- Sample data for PrinceTravels. Idempotent: rows are matched on slug / name.
+-- Shree Yatraa content (from Bhawani Travels). Safe to run more than once.
+
+-- Remove the old sample data that is not part of this content.
+delete from public.wishlist where tour_id in (select id from public.tours where slug not in ('chardham-yatra','do-dhaam-yatra','haridwar-rishikesh-dehradun-mussoorie','haridwar-chopta-tungnath-chandrashilla','dehradun-to-manali-tour','mussoorie','neelkanth-mahadev-rishikesh','haridwar','dehradun'));
+delete from public.tours where slug not in ('chardham-yatra','do-dhaam-yatra','haridwar-rishikesh-dehradun-mussoorie','haridwar-chopta-tungnath-chandrashilla','dehradun-to-manali-tour','mussoorie','neelkanth-mahadev-rishikesh','haridwar','dehradun');
+delete from public.destinations where slug not in ('haridwar','rishikesh','chardham','mussoorie','dehradun','chopta','manali');
+delete from public.posts where slug not in ('chardham-yatra-planning-guide','haridwar-ganga-aarti-guide','chopta-tungnath-trek-tips');
+delete from public.testimonials;
 
 insert into public.destinations (slug, name, country, region, description, image_url, featured) values
-('goa', 'Goa', 'India', 'Asia', 'Golden beaches, Portuguese-era churches, spice farms and lively night markets on India''s west coast.', 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1200&q=80', true),
-('kerala', 'Kerala', 'India', 'Asia', 'Houseboats on palm-fringed backwaters, misty tea estates in Munnar and Ayurvedic retreats.', 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80', true),
-('rajasthan', 'Rajasthan', 'India', 'Asia', 'Palaces, desert forts and colourful bazaars across Jaipur, Jodhpur, Udaipur and Jaisalmer.', 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80', true),
-('ladakh', 'Ladakh', 'India', 'Asia', 'High mountain passes, turquoise lakes and ancient monasteries in the Himalayan rain shadow.', 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80', true),
-('bali', 'Bali', 'Indonesia', 'Asia', 'Rice terraces, cliff-top temples, surf beaches and a laid-back island rhythm.', 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80', true),
-('dubai', 'Dubai', 'UAE', 'Middle East', 'Skyline icons, desert safaris, gold souks and world-class shopping.', 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80', true),
-('maldives', 'Maldives', 'Maldives', 'Asia', 'Overwater villas, coral reefs and some of the clearest water on the planet.', 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1200&q=80', true),
-('switzerland', 'Switzerland', 'Switzerland', 'Europe', 'Alpine villages, scenic rail journeys and snow-capped peaks year-round.', 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80', true),
-('thailand', 'Thailand', 'Thailand', 'Asia', 'Street food, island hopping, golden temples and buzzing Bangkok nights.', 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1200&q=80', false),
-('paris', 'Paris', 'France', 'Europe', 'Boulevards, museums, cafés and river cruises in the City of Light.', 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1200&q=80', false)
-on conflict (slug) do nothing;
+('haridwar', 'Haridwar', 'India', 'Uttarakhand', 'The gateway to the Char Dham. Har Ki Pauri, the evening Ganga Aarti, Mansa Devi and Chandi Devi temples.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/har-ki-pauri-haridwar-uttarakhand.jpg', true),
+('rishikesh', 'Rishikesh', 'India', 'Uttarakhand', 'Yoga capital on the Ganga: Ram Jhula, Laxman Jhula, Neelkanth Mahadev, the Beatles Ashram and river rafting.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/rishikesh.jpg', true),
+('chardham', 'Char Dham', 'India', 'Uttarakhand', 'Yamunotri, Gangotri, Kedarnath and Badrinath — the four sacred shrines of the Garhwal Himalaya.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/kedarnath-scaled.jpg', true),
+('mussoorie', 'Mussoorie', 'India', 'Uttarakhand', 'The Queen of Hills: Kempty Falls, Mall Road, Mussoorie Lake and views of the Doon Valley.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/kempty-falls.webp', true),
+('dehradun', 'Dehradun', 'India', 'Uttarakhand', 'Robber''s Cave, Sahastradhara, Tapkeshwar Mahadev, the Forest Research Institute and Mindrolling Monastery.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/forest-research-institute-dehradun-uttarakhand.jpg', false),
+('chopta', 'Chopta', 'India', 'Uttarakhand', 'Meadows called the Mini Switzerland of India, and the trek to Tungnath and Chandrashilla.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/Tunganath-Trek-Uttarakhand.webp', true),
+('manali', 'Manali', 'India', 'Himachal Pradesh', 'Hadimba Temple, Solang Valley, the Atal Tunnel, Sissu and the Beas river.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/himachal-scaled.jpg', false)
+on conflict (slug) do update set name = excluded.name, country = excluded.country, region = excluded.region, description = excluded.description, image_url = excluded.image_url, featured = excluded.featured;
 
-insert into public.tours
-  (slug, title, destination_id, category, summary, description, duration_days, price, old_price, group_size, difficulty, rating, reviews_count, image_url, gallery, highlights, includes, excludes, itinerary, featured)
-values
-('goa-beach-escape', 'Goa Beach & Heritage Escape', (select id from public.destinations where slug = 'goa'), 'beach',
- 'Five easy days of beaches, old Goa churches, a spice farm lunch and a sunset river cruise.',
- 'Split your time between the quieter beaches of South Goa and the heritage lanes of Panjim. Stay in a boutique beach resort, explore UNESCO-listed churches, and end each day with a sunset by the sea.',
- 5, 18999, 22999, 14, 'Easy', 4.7, 128,
- 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1400&q=80',
- array['https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80','https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80'],
- array['Sunset cruise on the Mandovi river','Old Goa churches walking tour','Spice plantation lunch','Free day at Palolem beach'],
- array['4 nights beach resort','Daily breakfast','Airport transfers','Guided heritage walk','River cruise tickets'],
- array['Flights','Lunch and dinner unless stated','Personal expenses'],
- '[{"day":1,"title":"Arrive in Goa","details":"Airport pickup, check in and an evening at leisure on the beach."},{"day":2,"title":"Old Goa & Panjim","details":"Guided walk through Old Goa churches and the Fontainhas Latin quarter."},{"day":3,"title":"Spice farm","details":"Visit a spice plantation with a traditional lunch, evening river cruise."},{"day":4,"title":"South Goa beaches","details":"Free day at Palolem and Agonda beaches."},{"day":5,"title":"Departure","details":"Breakfast and transfer to the airport."}]'::jsonb,
- true),
-('kerala-backwaters', 'Kerala Backwaters & Hills', (select id from public.destinations where slug = 'kerala'), 'nature',
- 'Tea gardens in Munnar, a private houseboat night in Alleppey and the beaches of Kovalam.',
- 'A classic Kerala loop that moves from cool hill country to slow-paced backwaters. Includes a private houseboat with an onboard chef.',
- 6, 27499, 31999, 12, 'Easy', 4.8, 214,
- 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1400&q=80',
- array['https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=80'],
- array['Overnight private houseboat','Munnar tea estate tour','Kathakali performance','Kovalam beach day'],
- array['5 nights stay incl. houseboat','Breakfast daily, all meals on houseboat','Private cab with driver','Sightseeing as per itinerary'],
- array['Flights','Entry tickets not mentioned','Tips'],
- '[{"day":1,"title":"Kochi","details":"Arrive in Kochi, Fort Kochi walk and Kathakali show."},{"day":2,"title":"Munnar","details":"Drive to Munnar via waterfalls and spice gardens."},{"day":3,"title":"Munnar sightseeing","details":"Tea museum, Eravikulam National Park, Mattupetty dam."},{"day":4,"title":"Alleppey houseboat","details":"Board a private houseboat and cruise the backwaters overnight."},{"day":5,"title":"Kovalam","details":"Drive to Kovalam, evening on the beach."},{"day":6,"title":"Departure","details":"Transfer to Trivandrum airport."}]'::jsonb,
- true),
-('royal-rajasthan', 'Royal Rajasthan Circuit', (select id from public.destinations where slug = 'rajasthan'), 'heritage',
- 'Jaipur, Jodhpur, Jaisalmer and Udaipur: forts, palaces, a desert camp and lake sunsets.',
- 'Our signature heritage journey through the land of kings. Stay in heritage hotels, ride a camel in the Thar desert, and cruise Lake Pichola at sunset.',
- 8, 42999, 49999, 16, 'Moderate', 4.9, 302,
- 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1400&q=80',
- array['https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1200&q=80'],
- array['Amber Fort and City Palace','Night in a Thar desert camp','Mehrangarh Fort, Jodhpur','Lake Pichola sunset boat ride'],
- array['7 nights heritage hotels and desert camp','Breakfast daily, dinner at camp','AC vehicle throughout','English-speaking guides'],
- array['Flights and trains','Monument camera fees','Personal expenses'],
- '[{"day":1,"title":"Jaipur","details":"Arrive in the Pink City, evening bazaar walk."},{"day":2,"title":"Jaipur sightseeing","details":"Amber Fort, City Palace, Hawa Mahal and Jantar Mantar."},{"day":3,"title":"Jodhpur","details":"Drive to the Blue City, evening at the clock tower market."},{"day":4,"title":"Mehrangarh","details":"Mehrangarh Fort and Jaswant Thada, then onward to Jaisalmer."},{"day":5,"title":"Desert camp","details":"Golden Fort visit, camel ride and night in a desert camp."},{"day":6,"title":"To Udaipur","details":"Long scenic drive to the City of Lakes."},{"day":7,"title":"Udaipur","details":"City Palace and sunset boat on Lake Pichola."},{"day":8,"title":"Departure","details":"Transfer to Udaipur airport."}]'::jsonb,
- true),
-('ladakh-high-passes', 'Ladakh High Passes Adventure', (select id from public.destinations where slug = 'ladakh'), 'adventure',
- 'Leh, Nubra Valley and Pangong Lake, with time to acclimatise and cross Khardung La.',
- 'A road adventure across some of the highest motorable passes in the world, with monastery visits and nights by the lakes.',
- 7, 34999, null, 10, 'Challenging', 4.8, 167,
- 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1400&q=80',
- array[]::text[],
- array['Khardung La pass','Double-humped camels in Nubra','Overnight at Pangong Lake','Thiksey monastery at dawn'],
- array['6 nights hotels and camps','Breakfast and dinner','Inner line permits','SUV with experienced driver','Oxygen cylinder on board'],
- array['Flights to Leh','Lunch','Bike rentals'],
- '[{"day":1,"title":"Arrive Leh","details":"Rest and acclimatise."},{"day":2,"title":"Leh local","details":"Shanti Stupa, Leh Palace, Hall of Fame."},{"day":3,"title":"Nubra Valley","details":"Cross Khardung La to Nubra, sand dunes at Hunder."},{"day":4,"title":"Pangong Lake","details":"Drive via Shyok river to Pangong."},{"day":5,"title":"Back to Leh","details":"Sunrise at the lake, return via Chang La."},{"day":6,"title":"Monasteries","details":"Thiksey, Hemis and Shey."},{"day":7,"title":"Departure","details":"Transfer to Leh airport."}]'::jsonb,
- true),
-('bali-island-bliss', 'Bali Island Bliss', (select id from public.destinations where slug = 'bali'), 'honeymoon',
- 'Ubud jungle villa with a private pool, Nusa Penida day trip and Uluwatu cliff sunset.',
- 'Perfect for couples: a mix of jungle calm in Ubud and beach evenings in Seminyak, with a floating breakfast and a candle-lit dinner.',
- 6, 54999, 61999, 2, 'Easy', 4.9, 189,
- 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1400&q=80',
- array[]::text[],
- array['Private pool villa in Ubud','Nusa Penida day cruise','Uluwatu Kecak fire dance','Candle-lit beach dinner'],
- array['5 nights villa and resort','Daily breakfast','Private transfers','Two full-day tours'],
- array['International flights','Visa on arrival fee','Travel insurance'],
- '[{"day":1,"title":"Welcome to Bali","details":"Transfer to Ubud villa."},{"day":2,"title":"Ubud","details":"Rice terraces, Monkey Forest and art market."},{"day":3,"title":"Nusa Penida","details":"Day cruise to Kelingking and Crystal Bay."},{"day":4,"title":"Seminyak","details":"Move to the beach, evening at leisure."},{"day":5,"title":"Uluwatu","details":"Temple visit, Kecak dance and candle-lit dinner."},{"day":6,"title":"Departure","details":"Transfer to the airport."}]'::jsonb,
- true),
-('dubai-city-desert', 'Dubai City & Desert', (select id from public.destinations where slug = 'dubai'), 'city',
- 'Burj Khalifa at the top, a dune-bashing desert safari, a dhow dinner cruise and Abu Dhabi day trip.',
- 'A packed city break mixing skyline views, old Dubai souks and a night under the desert stars.',
- 5, 46999, 52999, 20, 'Easy', 4.6, 241,
- 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1400&q=80',
- array[]::text[],
- array['Burj Khalifa observation deck','Desert safari with BBQ dinner','Marina dhow cruise','Abu Dhabi grand mosque'],
- array['4 nights 4-star hotel','Daily breakfast','Tours with transfers','UAE tourist visa'],
- array['Flights','Tourism Dirham fee','Lunches'],
- '[{"day":1,"title":"Arrival","details":"Transfer to hotel, evening dhow cruise."},{"day":2,"title":"City tour","details":"Old Dubai, souks and Burj Khalifa."},{"day":3,"title":"Desert safari","details":"Dune bashing, camel ride and BBQ dinner."},{"day":4,"title":"Abu Dhabi","details":"Grand mosque and Louvre Abu Dhabi."},{"day":5,"title":"Departure","details":"Transfer to the airport."}]'::jsonb,
- false),
-('maldives-overwater', 'Maldives Overwater Retreat', (select id from public.destinations where slug = 'maldives'), 'honeymoon',
- 'Four nights in an overwater villa with all meals, a snorkel safari and a sunset dolphin cruise.',
- 'Slow down completely: a seaplane transfer, a villa above the lagoon and a reef just steps away.',
- 5, 124999, 139999, 2, 'Easy', 5.0, 96,
- 'https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=1400&q=80',
- array[]::text[],
- array['Overwater villa','Seaplane transfers','Snorkel safari','Sunset dolphin cruise'],
- array['4 nights overwater villa','Full board meals','Seaplane transfers','Two excursions'],
- array['International flights','Green tax','Spa treatments'],
- '[{"day":1,"title":"Seaplane to paradise","details":"Arrive in Male and fly to the resort."},{"day":2,"title":"Snorkel safari","details":"Guided reef snorkel."},{"day":3,"title":"Free day","details":"Spa, kayak or simply relax."},{"day":4,"title":"Dolphin cruise","details":"Sunset cruise to spot dolphins."},{"day":5,"title":"Departure","details":"Seaplane back to Male."}]'::jsonb,
- true),
-('swiss-alps-explorer', 'Swiss Alps Explorer', (select id from public.destinations where slug = 'switzerland'), 'adventure',
- 'Zurich, Lucerne, Interlaken and Jungfraujoch with a Swiss Travel Pass included.',
- 'Ride panoramic trains between lakes and peaks, with free time to hike, paraglide or simply enjoy the views.',
- 7, 189999, 209999, 16, 'Moderate', 4.8, 77,
- 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=80',
- array[]::text[],
- array['Jungfraujoch – Top of Europe','Mt. Titlis cable car','Lake Lucerne cruise','Swiss Travel Pass'],
- array['6 nights hotels','Daily breakfast','8-day Swiss Travel Pass','Jungfraujoch excursion'],
- array['International flights','Schengen visa fee','Lunches and dinners'],
- '[{"day":1,"title":"Zurich","details":"Arrive and explore the old town."},{"day":2,"title":"Lucerne","details":"Chapel Bridge and lake cruise."},{"day":3,"title":"Mt. Titlis","details":"Rotating cable car and glacier park."},{"day":4,"title":"Interlaken","details":"Scenic Golden Pass train."},{"day":5,"title":"Jungfraujoch","details":"Train to the Top of Europe."},{"day":6,"title":"Free day","details":"Optional paragliding or Grindelwald hike."},{"day":7,"title":"Departure","details":"Train to Zurich airport."}]'::jsonb,
- true),
-('thailand-islands', 'Thailand Islands & Bangkok', (select id from public.destinations where slug = 'thailand'), 'beach',
- 'Bangkok temples, Phuket beaches and a Phi Phi island speedboat tour.',
- 'A lively combination of big-city energy and island lazing, ideal for first-time visitors.',
- 6, 39999, 44999, 18, 'Easy', 4.6, 156,
- 'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1400&q=80',
- array[]::text[],
- array['Grand Palace & Wat Arun','Phi Phi speedboat tour','Phuket old town','Bangkok river dinner cruise'],
- array['5 nights hotels','Breakfast daily','Domestic flight Bangkok–Phuket','Tours with transfers'],
- array['International flights','Visa if applicable','Personal expenses'],
- '[{"day":1,"title":"Bangkok","details":"Arrive, evening river dinner cruise."},{"day":2,"title":"Temples","details":"Grand Palace, Wat Pho and Wat Arun."},{"day":3,"title":"Fly to Phuket","details":"Afternoon on Kata beach."},{"day":4,"title":"Phi Phi","details":"Speedboat tour to Maya Bay and Phi Phi."},{"day":5,"title":"Phuket","details":"Old town and Big Buddha."},{"day":6,"title":"Departure","details":"Transfer to the airport."}]'::jsonb,
- false),
-('paris-romance', 'Paris in Five Days', (select id from public.destinations where slug = 'paris'), 'city',
- 'Eiffel Tower summit, Louvre highlights, a Seine cruise and a day trip to Versailles.',
- 'An unhurried first look at Paris with skip-the-line tickets and a central hotel.',
- 5, 129999, null, 16, 'Easy', 4.7, 88,
- 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=80',
- array[]::text[],
- array['Eiffel Tower summit','Louvre guided highlights','Versailles palace','Seine river cruise'],
- array['4 nights central hotel','Breakfast daily','Skip-the-line tickets','Airport transfers'],
- array['International flights','Schengen visa fee','Lunches and dinners'],
- '[{"day":1,"title":"Bonjour Paris","details":"Check in, evening Seine cruise."},{"day":2,"title":"Icons","details":"Eiffel Tower and Champs-Élysées."},{"day":3,"title":"Art","details":"Louvre highlights and Montmartre."},{"day":4,"title":"Versailles","details":"Palace and gardens day trip."},{"day":5,"title":"Au revoir","details":"Transfer to the airport."}]'::jsonb,
- false)
-on conflict (slug) do nothing;
+insert into public.tours (slug, title, destination_id, category, summary, description, duration_days, price, old_price, group_size, difficulty, rating, reviews_count, image_url, gallery, highlights, includes, excludes, itinerary, featured, published) values
+('chardham-yatra', 'Chardham Yatra', (select id from public.destinations where slug = 'chardham'), 'pilgrimage', 'Yamunotri, Gangotri, Kedarnath and Badrinath in 10 days from Haridwar, Rishikesh or Dehradun.', 'A complete, well-planned pilgrimage to all four Char Dham shrines in the Garhwal Himalaya, with transport, stays and help from our team at every step. Departures from Haridwar, Rishikesh or Dehradun.', 10, 0, null, null, 'Moderate', null, 0, 'https://travelwithbhawani.com/wp-content/uploads/2025/02/char-dham-yatra-uttarakhand-tour-package-service.webp', array[]::text[], array['All four Char Dham shrines','Kedarnath Temple and Shankaracharya Samadhi','Harsil Valley and Gangnani hot springs','Mana Village, Vyas Gufa and Bhim Pul','Panch Prayag river confluences','Ganga Aarti at Triveni Ghat, Rishikesh']::text[], array['Transport throughout the yatra','Hotel accommodation','Assistance from our team during the trip','Meals as specified in your package']::text[], array['Helicopter, pony or palki at Kedarnath and Yamunotri','Early check-in or late checkout','Wi-Fi, room heaters and room service','Meals outside the set menu and extra beds']::text[], '[{"day": 1, "title": "Haridwar to Barkot", "details": "About 210 km (7\u20138 hrs) through the Himalayan foothills. Overnight in Barkot."}, {"day": 2, "title": "Yamunotri darshan", "details": "Drive to Janki Chatti and trek about 6 km each way to Yamunotri Temple, Surya Kund and Divya Shila. Back to Barkot."}, {"day": 3, "title": "Barkot to Uttarkashi", "details": "About 100 km (4 hrs). Visit Shiv Gufa and Kashi Vishwanath Temple. Overnight in Uttarkashi."}, {"day": 4, "title": "Gangotri darshan", "details": "Day trip via Gangnani hot springs and Harsil Valley to Gangotri Temple on the Bhagirathi. Back to Uttarkashi."}, {"day": 5, "title": "Uttarkashi to Guptkashi", "details": "About 220 km (8\u20139 hrs) along the Mandakini, with a stop at Ardh Narishwar Temple."}, {"day": 6, "title": "Kedarnath darshan", "details": "Drive to Sonprayag and trek 14 km from Gaurikund (or fly by helicopter). Kedarnath Temple and Shankaracharya Samadhi."}, {"day": 7, "title": "Kedarnath to Guptkashi", "details": "Morning darshan, then return to Guptkashi by trek or helicopter."}, {"day": 8, "title": "Guptkashi to Badrinath", "details": "About 220 km. Tapt Kund, Badrinath Temple, Mana Village, Vyas Gufa, Bhim Pul and the origin of the Saraswati."}, {"day": 9, "title": "Badrinath to Rudraprayag", "details": "About 160 km via Vishnuprayag, Narsingh Temple in Joshimath, Nandprayag and Karnprayag."}, {"day": 10, "title": "Rudraprayag to Haridwar", "details": "About 165 km via Rishikesh \u2014 Ram Jhula, Laxman Jhula and the Ganga Aarti at Triveni Ghat. Drop in Haridwar."}]'::jsonb, true, true),
+('do-dhaam-yatra', 'Do Dhaam Yatra (Kedarnath & Badrinath)', (select id from public.destinations where slug = 'chardham'), 'pilgrimage', 'Kedarnath Jyotirlinga and Badrinath Dham in 5 days, starting from Haridwar.', 'A shorter yatra to Kedarnath, one of the twelve Jyotirlingas of Lord Shiva, and Badrinath, the abode of Lord Vishnu — with hotels, meals and all road transfers arranged.', 5, 0, null, null, 'Moderate', null, 0, 'https://travelwithbhawani.com/wp-content/uploads/2025/02/do-dham-yatra.jpg', array[]::text[], array['Kedarnath Temple','Badrinath Temple and Tapt Kund','Mana Village and Vyas Gufa','Dhari Devi Temple','Devprayag and Rudraprayag']::text[], array['Hotel accommodation (same or similar)','Breakfast and dinner as per package','Transfers and sightseeing as per itinerary','Tolls, parking, fuel and driver allowance']::text[], array['Helicopter, pony, palki or porter at Kedarnath','Meals at Kedarnath','Entry fees, tips, insurance and personal expenses','Rail, air, boat and cable-car tickets']::text[], '[{"day": 1, "title": "Haridwar to Guptkashi", "details": "Pick-up in Haridwar and drive about 220 km, stopping at Ardh Narishwar Temple. Dinner and overnight in Guptkashi."}, {"day": 2, "title": "Kedarnath", "details": "Trek 14 km from Gaurikund or fly by helicopter (own cost). Kedarnath Temple and Shankaracharya Samadhi. Overnight at Kedarnath."}, {"day": 3, "title": "Kedarnath to Guptkashi", "details": "Morning darshan, then return to Guptkashi. Dinner and overnight."}, {"day": 4, "title": "Guptkashi to Badrinath", "details": "About 185 km. Tapt Kund, Badrinath Temple, Mana Village, Vyas Gufa and Bhim Pul, with the evening aarti."}, {"day": 5, "title": "Badrinath to Haridwar", "details": "Drive back via Vishnuprayag, Joshimath, Nandprayag, Karnprayag and Rudraprayag. Drop in Haridwar."}]'::jsonb, true, true),
+('haridwar-rishikesh-dehradun-mussoorie', 'Haridwar, Rishikesh, Dehradun & Mussoorie', (select id from public.destinations where slug = 'haridwar'), 'hill-station', 'Temples, Ganga Aarti, suspension bridges, waterfalls and the Queen of Hills in 4 days.', 'A relaxed mix of spiritual, adventure and scenic sightseeing across four of Uttarakhand''s best-loved places, in a private vehicle with an experienced driver.', 4, 0, null, null, 'Easy', null, 0, 'https://travelwithbhawani.com/wp-content/uploads/2025/02/ganga-ghat-haridwar-uttarakhand.jpg', array[]::text[], array['Ganga Aarti at Har Ki Pauri','Ram Jhula and Laxman Jhula','Kempty Falls and Mussoorie Lake','Sahastradhara and Robber''s Cave','Forest Research Institute']::text[], array[]::text[], array['Rafting, bungee jumping or camping (optional, own cost)']::text[], '[{"day": 1, "title": "Haridwar", "details": "Mansa Devi, Chandi Devi, Daksh Prajapati, Bharat Mata and Laal Mata temples, then the Ganga Aarti at Har Ki Pauri. Overnight in Haridwar."}, {"day": 2, "title": "Rishikesh", "details": "Ram Jhula, Laxman Jhula, Janki Setu, Triveni Ghat and Geeta Bhawan. Optional rafting or bungee. Back to Haridwar."}, {"day": 3, "title": "Mussoorie", "details": "About 3 hours'' drive. Kempty Falls, Sahastradhara, Tapkeshwar Mahadev, Mussoorie Lake and Bhatta Falls. Overnight in Mussoorie."}, {"day": 4, "title": "Dehradun and departure", "details": "Mindrolling Monastery, Robber''s Cave, Forest Research Institute and Tapkeshwar Temple. Drop at your hotel, station or airport."}]'::jsonb, true, true),
+('haridwar-chopta-tungnath-chandrashilla', 'Chopta, Tungnath & Chandrashilla Trek', (select id from public.destinations where slug = 'chopta'), 'trek', 'Trek to Tungnath, the world''s highest Shiva temple, and Chandrashilla peak in 3 days.', 'From Haridwar to the meadows of Chopta — the Mini Switzerland of India — then a trek to Tungnath (3,680 m) and on to Chandrashilla Peak (4,000 m) for wide views of snow-capped Himalayan peaks.', 3, 0, null, null, 'Moderate', null, 0, 'https://travelwithbhawani.com/wp-content/uploads/2025/02/Tunganath-Trek-Uttarakhand.webp', array[]::text[], array['Tungnath Temple, 3,680 m','Chandrashilla summit, 4,000 m','Chopta meadows','Panoramic Himalayan views']::text[], array[]::text[], array[]::text[], '[{"day": 1, "title": "Haridwar to Chopta", "details": "Meet our representative in Haridwar and drive through the hills to Chopta. Overnight stay."}, {"day": 2, "title": "Tungnath and Chandrashilla", "details": "Trek to Tungnath Temple, continue to Chandrashilla Peak, and return to Chopta for dinner."}, {"day": 3, "title": "Chopta to Haridwar", "details": "Breakfast, check out and drive back. Drop at your chosen place in Haridwar."}]'::jsonb, true, true),
+('dehradun-to-manali-tour', 'Dehradun to Manali Tour', (select id from public.destinations where slug = 'manali'), 'road-trip', 'Hadimba Temple, Solang Valley, Atal Tunnel and Sissu by Tempo Traveller from Dehradun.', 'A 550 km mountain road trip from Dehradun to Manali in a 13, 17, 20 or 26-seat Tempo Traveller with an experienced driver — ideal for groups and families.', 5, 0, null, null, 'Easy', null, 0, 'https://travelwithbhawani.com/wp-content/uploads/2025/02/manali.jpg', array[]::text[], array['Hadimba Devi Temple','Solang Valley','Atal Tunnel and Sissu Waterfall','Mall Road, Manali','Beas river rafting (optional)']::text[], array[]::text[], array['Rafting, paragliding and adventure sports (own cost)']::text[], '[{"day": 1, "title": "Dehradun departure", "details": "Board the Tempo Traveller at a pre-decided point in Dehradun for the overnight drive."}, {"day": 2, "title": "Manali sightseeing", "details": "Hadimba Devi, Manu and Vashisht temples, the Tibetan Monastery and Mall Road. Overnight in Manali."}, {"day": 3, "title": "Solang Valley and Atal Tunnel", "details": "Adventure sports at Solang, then the Atal Tunnel and Sissu Waterfall. Overnight in Manali."}, {"day": 4, "title": "Leisure and departure", "details": "Optional rafting on the Beas or paragliding. Leave Kullu around 8 pm."}, {"day": 5, "title": "Arrive Dehradun", "details": "Reach Dehradun early in the morning."}]'::jsonb, true, true),
+('mussoorie', 'Mussoorie Day Trip', (select id from public.destinations where slug = 'mussoorie'), 'day-trip', 'Sahastradhara, Kempty Falls, Mussoorie Lake and Mall Road in one day.', 'A one-day trip mixing nature, temples and the town streets of Mussoorie.', 1, 0, null, null, 'Easy', null, 0, 'https://travelwithbhawani.com/wp-content/uploads/2025/02/sahastradhara.webp', array[]::text[], array['Sahastradhara','Prakasheshwar Mahadev','Bhatta Falls','Mussoorie Lake','Kempty Falls','Mall Road','Santri Devi Mandir']::text[], array[]::text[], array[]::text[], '[{"day": 1, "title": "Mussoorie sightseeing", "details": "Sahastradhara, Prakasheshwar Mahadev, Bhatta Falls, Mussoorie Lake, Kempty Falls, Mall Road and Santri Devi Mandir."}]'::jsonb, false, true),
+('neelkanth-mahadev-rishikesh', 'Neelkanth Mahadev & Rishikesh Day Trip', (select id from public.destinations where slug = 'rishikesh'), 'day-trip', 'Neelkanth Mahadev, Ram Jhula, Beatles Ashram and the Parmarth Ganga Aarti in one day.', 'Temples, bridges, ashrams and Ganga views around Rishikesh, ending with the evening Ganga Aarti at Parmarth Niketan.', 1, 0, null, null, 'Easy', null, 0, 'https://travelwithbhawani.com/wp-content/uploads/2025/02/ram-jhula.webp', array[]::text[], array['Neelkanth Mahadev Temple','Ram Jhula and Janki Jhula','Beatles Ashram','13 Manzil Temple','Ganga Aarti at Parmarth Ashram']::text[], array[]::text[], array[]::text[], '[{"day": 1, "title": "Rishikesh sightseeing", "details": "Satyanarayan Mandir, Neelkanth Mahadev, Ram Jhula, Janki Jhula, Geeta Bhawan, Swarg Ashram, Beatles Ashram, Bhootnath and 13 Manzil temples, and the Ganga Aarti at Parmarth Ashram."}]'::jsonb, false, true),
+('haridwar', 'Haridwar Darshan Day Trip', (select id from public.destinations where slug = 'haridwar'), 'day-trip', 'Mansa Devi, Chandi Devi, Bharat Mata Mandir and the Ganga Aarti at Har Ki Pauri.', 'A one-day spiritual tour of Haridwar''s main temples and sacred sites, ending with the Ganga Aarti at Har Ki Pauri.', 1, 0, null, null, 'Easy', null, 0, 'https://travelwithbhawani.com/wp-content/uploads/2025/02/har-ki-pauri-haridwar-uttarakhand.jpg', array[]::text[], array['Shantikunj','Bharat Mata Mandir','Mansa Devi and Chandi Devi','Daksh Mahadev Temple','Ganga Aarti at Har Ki Pauri']::text[], array[]::text[], array[]::text[], '[{"day": 1, "title": "Haridwar darshan", "details": "Shantikunj, Bharat Mata Mandir, Lal Mata Mandir, Vaishno Mata Mandir, Mansa Devi, Chandi Devi, Daksh Mahadev, Pilot Baba Ashram and the Ganga Aarti at Har Ki Pauri."}]'::jsonb, false, true),
+('dehradun', 'Dehradun Day Trip', (select id from public.destinations where slug = 'dehradun'), 'day-trip', 'Robber''s Cave, Tapkeshwar Mahadev, FRI and the Buddha Temple in one day.', 'A one-day tour of Dehradun in the Himalayan foothills, combining spiritual sites, history and nature.', 1, 0, null, null, 'Easy', null, 0, 'https://travelwithbhawani.com/wp-content/uploads/2025/02/forest-research-institute-dehradun-uttarakhand.jpg', array[]::text[], array['Deer Park','Tapkeshwar Mahadev cave temple','Robber''s Cave','Forest Research Institute','Buddha Temple']::text[], array[]::text[], array[]::text[], '[{"day": 1, "title": "Dehradun sightseeing", "details": "Deer Park, Tapkeshwar Mahadev, Robber''s Cave and its stream, the Forest Research Institute and the Buddha Temple."}]'::jsonb, false, true)
+on conflict (slug) do update set title = excluded.title, destination_id = excluded.destination_id, category = excluded.category, summary = excluded.summary, description = excluded.description, duration_days = excluded.duration_days, price = excluded.price, old_price = excluded.old_price, group_size = excluded.group_size, difficulty = excluded.difficulty, rating = excluded.rating, reviews_count = excluded.reviews_count, image_url = excluded.image_url, gallery = excluded.gallery, highlights = excluded.highlights, includes = excluded.includes, excludes = excluded.excludes, itinerary = excluded.itinerary, featured = excluded.featured, published = excluded.published, updated_at = now();
 
-insert into public.testimonials (name, location, quote, rating, avatar_url)
-select * from (values
-  ('Ananya Sharma', 'Bengaluru', 'The Rajasthan circuit was beautifully planned. Every hotel felt special and our guide in Jodhpur was brilliant.', 5, 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80'),
-  ('Rohan Mehta', 'Pune', 'Ladakh was a dream. They handled permits, acclimatisation and the oxygen kit — we just had to enjoy the views.', 5, 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80'),
-  ('Priya & Karan', 'Delhi', 'Our Bali honeymoon was perfect from the first transfer to the last dinner. Quick replies on WhatsApp the whole trip.', 5, 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80')
-) as v(name, location, quote, rating, avatar_url)
-where not exists (select 1 from public.testimonials t where t.name = v.name);
+insert into public.testimonials (name, location, quote, rating) values
+('Neha Verma', 'Delhi · Dehradun to Manali', 'From scenic drives to comfortable stays, Bhawani Travels took care of every detail.', 5),
+('Rajiv Singh', 'Haryana · Chopta & Tungnath', 'The breathtaking beauty of Chopta and Tungnath left me speechless.', 5),
+('Pooja Gupta', 'Punjab · Rishikesh', 'From river rafting to serene ashrams, everything was perfect.', 5),
+('Amit Sharma', 'Uttar Pradesh · Chardham Yatra', 'The team ensured everything was well-organized.', 5);
 
 insert into public.posts (slug, title, excerpt, content, cover_url, author, published_at) values
-('best-time-to-visit-ladakh', 'The best time to visit Ladakh', 'Roads, weather and festivals month by month, so you can choose the right window.',
- 'Ladakh is open to road travellers roughly from late May to early October, when Khardung La and Chang La are clear of snow.
+('chardham-yatra-planning-guide', 'Chardham Yatra: a simple planning guide', 'How many days you need, the route we follow, and what to pack for Yamunotri, Gangotri, Kedarnath and Badrinath.', 'The Char Dham yatra covers four shrines in the Garhwal Himalaya: Yamunotri, Gangotri, Kedarnath and Badrinath. Most travellers take the traditional west-to-east route, starting at Yamunotri and finishing at Badrinath, and a comfortable trip from Haridwar takes about 10 days.
 
-June and July bring the warmest days and the Hemis festival. August can see some rain on the Manali side, while September offers crisp air, golden poplars and thinner crowds.
+Two of the four shrines need a walk. Yamunotri is a trek of about 6 km each way from Janki Chatti, and Kedarnath is about 14 km from Gaurikund. Ponies, palkis and helicopters are available at Kedarnath for those who prefer not to walk; book helicopters early in the season.
 
-Winter trips are possible by air for the Chadar trek or snow leopard spotting, but many hotels close and temperatures fall well below zero.
+Carry a valid photo ID (Aadhaar, voter ID, driving licence or passport) — hotels ask for it at check-in, and you will also need it for the yatra registration. Pack warm layers even in summer, a rain jacket, comfortable walking shoes and any regular medicines.
 
-Whenever you go, plan at least two full days in Leh to acclimatise before heading higher.',
- 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1200&q=80', 'Aditi Rao', now() - interval '6 days'),
-('packing-list-for-a-beach-holiday', 'A simple packing list for a beach holiday', 'Everything you need for Goa, Bali or the Maldives — and what to leave at home.',
- 'Pack light, breathable clothes and one smarter outfit for dinners. Reef-safe sunscreen, a wide hat and polarised sunglasses are worth the space.
+Hotels on the yatra route are simple. Many do not have AC, lifts or full power backup, and Kedarnath has only basic dharamshala-style rooms. Plan for comfort, not luxury, and you will enjoy the journey much more.
 
-A dry bag keeps phones safe on boat trips, and a light scarf covers shoulders for temple visits.
+Want help planning? Message us on WhatsApp with your dates and group size and we will send a day-by-day plan.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/kedarnath-scaled.jpg', 'Shree Yatraa Team', now() - interval '0 days'),
+('haridwar-ganga-aarti-guide', 'Watching the Ganga Aarti at Har Ki Pauri', 'Tips for getting a good spot at Haridwar''s famous evening aarti.', 'Every evening at sunset, priests at Har Ki Pauri in Haridwar perform the Ganga Aarti with large brass lamps, bells and chants, while thousands of people float diyas on the river.
 
-Leave heavy jeans and extra shoes at home: sandals and one pair of walking shoes are usually enough.',
- 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', 'PrinceTravels Team', now() - interval '14 days'),
-('first-time-in-rajasthan', 'First time in Rajasthan? Read this first', 'How to split your days between Jaipur, Jodhpur, Jaisalmer and Udaipur without rushing.',
- 'Rajasthan is big, and drives between cities often take five to six hours. Eight days is a comfortable minimum for the four classic cities.
+Arrive 45 minutes to an hour early to find a place on the ghat or the bridge opposite, which gives a good view of the whole ceremony. Weekends, festivals and the Kanwar season are much busier.
 
-October to March is the best season. Book heritage hotels early for Diwali and the Pushkar fair.
+Keep your shoes and valuables with you, follow the volunteers'' directions, and buy a leaf diya from the stalls if you would like to make an offering.
 
-Hire a local guide at the major forts: the stories behind the walls make the visit.',
- 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1200&q=80', 'Vikram Singh', now() - interval '21 days')
-on conflict (slug) do nothing;
+Our Haridwar Darshan day trip ends with the aarti, so you can see Mansa Devi, Chandi Devi and the other temples first without worrying about the drive.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/har-ki-pauri-haridwar-uttarakhand.jpg', 'Shree Yatraa Team', now() - interval '1 days'),
+('chopta-tungnath-trek-tips', 'Chopta to Tungnath and Chandrashilla: trek tips', 'What to expect on one of Uttarakhand''s most rewarding short treks.', 'The trek from Chopta to Tungnath is about 3.5 km on a paved path, climbing to the temple at 3,680 m — the highest Shiva temple in the world. From there, a steeper trail of about 1.5 km leads to Chandrashilla summit at around 4,000 m.
+
+Most walkers take two to three hours to reach Tungnath. Start early in the morning for clear views of Chaukhamba, Nanda Devi, Trishul and Kedarnath peaks from the top.
+
+Wear good shoes with grip, carry water and a light snack, and bring a warm jacket — it can be cold and windy at the summit even on sunny days. In winter the trail can be covered in snow, so check conditions with us before you travel.
+
+Our 3-day Chopta package includes the drive from Haridwar, a stay in Chopta and enough time to do the trek at a comfortable pace.', 'https://travelwithbhawani.com/wp-content/uploads/2025/02/Tunganath-Trek-Uttarakhand.webp', 'Shree Yatraa Team', now() - interval '2 days')
+on conflict (slug) do update set title = excluded.title, excerpt = excluded.excerpt, content = excluded.content, cover_url = excluded.cover_url, author = excluded.author;

@@ -1,7 +1,8 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
+import { CONTENT_TAG } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
 import { lines, slugify } from "@/lib/format";
 import type { FormState } from "./auth";
@@ -71,6 +72,7 @@ export async function saveTour(_: FormState, formData: FormData): Promise<FormSt
   if (error) {
     return { error: error.code === "23505" ? "Another tour already uses this slug." : error.message };
   }
+  updateTag(CONTENT_TAG);
   revalidatePath("/", "layout");
   redirect("/admin/tours");
 }
@@ -78,6 +80,7 @@ export async function saveTour(_: FormState, formData: FormData): Promise<FormSt
 export async function deleteTour(formData: FormData) {
   const supabase = await requireAdmin();
   await supabase.from("tours").delete().eq("id", String(formData.get("id")));
+  updateTag(CONTENT_TAG);
   revalidatePath("/", "layout");
   redirect("/admin/tours");
 }

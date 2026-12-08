@@ -1,3 +1,32 @@
+# Shree Yatraa
+
+Website for Shree Yatraa (Bhawani Travels, Haridwar): Chardham and Uttarakhand tour packages,
+customer accounts and an admin panel. Next.js 16 + Supabase. Online payment is in the backlog.
+
+## Hosting (Hostinger Node.js web app)
+
+- Framework: Next.js · Node 20 or 22
+- Build command: `npm run build` · Start command: `npm start`
+- No environment variables are required: the Supabase URL and publishable key in
+  `src/lib/supabase/config.ts` are public by design (Row Level Security protects data).
+  `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` override them if set.
+- Public content is cached for 5 minutes to keep Supabase usage on the Free plan;
+  admin edits clear the cache immediately.
+
+## Content
+
+- `supabase/seed.sql` holds the tours, destinations, testimonials and blog posts. Run it in the
+  Supabase SQL editor after changing it. It is safe to run more than once.
+- Business details (phone, WhatsApp, email, address) live in `src/lib/site.ts`.
+
+## Backups
+
+`.github/workflows/backup.yml` dumps the database every night (2 am IST) once the
+`SUPABASE_DB_URL` and `BACKUP_PASSPHRASE` repository secrets are added. Backups are encrypted
+and kept for 30 days as workflow artifacts.
+
+---
+
 # PrinceTravels
 
 Travel agency website built with **Next.js 16**, **Supabase** (Postgres, Auth, RLS) and deployed to **Vercel** by GitHub Actions.

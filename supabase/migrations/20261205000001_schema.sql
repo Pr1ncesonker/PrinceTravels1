@@ -75,7 +75,7 @@ create table if not exists public.posts (
   excerpt text,
   content text,
   cover_url text,
-  author text default 'PrinceTravels Team',
+  author text default 'Shree Yatraa Team',
   published_at timestamptz not null default now()
 );
 

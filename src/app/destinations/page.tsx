@@ -10,7 +10,7 @@ export default async function DestinationsPage() {
   const regions = Array.from(new Set(destinations.map((d) => d.region ?? "Other")));
   return (
     <>
-      <PageHero title="Destinations" subtitle="From Himalayan passes to Maldivian lagoons." crumbs={[{ label: "Destinations" }]} />
+      <PageHero title="Destinations" subtitle="Holy towns, hill stations and Himalayan valleys of Uttarakhand and Himachal." crumbs={[{ label: "Destinations" }]} />
       <div className="container-x space-y-16 py-16">
         {regions.map((region) => (
           <section key={region}>

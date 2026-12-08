@@ -2,6 +2,7 @@ const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR",
 
 export function formatPrice(value: number | null | undefined) {
   if (value === null || value === undefined) return "";
+  if (Number(value) <= 0) return "Price on request";
   return inr.format(Number(value));
 }
 
@@ -25,4 +26,9 @@ export function lines(value: FormDataEntryValue | null) {
     .split("\n")
     .map((l) => l.trim())
     .filter(Boolean);
+}
+
+export function formatDuration(days: number) {
+  if (days <= 1) return "1 Day";
+  return `${days}D/${days - 1}N`;
 }

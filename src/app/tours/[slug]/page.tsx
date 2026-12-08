@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { Check, Clock, Gauge, MapPin, Users, X } from "lucide-react";
 import { getSession, getTourBySlug, getTours } from "@/lib/data";
 import { createClient } from "@/lib/supabase/server";
-import { formatPrice } from "@/lib/format";
+import { formatDuration, formatPrice } from "@/lib/format";
+import { whatsappLink } from "@/lib/site";
 import { PageHero } from "@/components/PageHero";
 import { SafeImage } from "@/components/SafeImage";
 import { Stars } from "@/components/Stars";
@@ -33,7 +34,7 @@ export default async function TourPage({ params }: { params: Params }) {
   const related = (await getTours({ category: tour.category }, 4)).filter((t) => t.id !== tour.id).slice(0, 3);
 
   const facts = [
-    { icon: Clock, label: "Duration", value: `${tour.duration_days} days` },
+    { icon: Clock, label: "Duration", value: formatDuration(tour.duration_days) },
     { icon: Users, label: "Group size", value: tour.group_size ? `Up to ${tour.group_size}` : "Flexible" },
     { icon: Gauge, label: "Difficulty", value: tour.difficulty ?? "Easy" },
     { icon: MapPin, label: "Destination", value: tour.destination?.name ?? "—" },
@@ -50,10 +51,14 @@ export default async function TourPage({ params }: { params: Params }) {
       <div className="container-x grid gap-12 py-16 lg:grid-cols-[1fr_24rem]">
         <article>
           <div className="flex flex-wrap items-center gap-3 text-ink-soft">
-            <Stars value={Number(tour.rating ?? 0)} size={18} />
-            <span className="font-semibold text-ink">{Number(tour.rating ?? 0).toFixed(1)}</span>
-            <span>({tour.reviews_count ?? 0} reviews)</span>
-            <span className="rounded-full bg-lagoon-light px-3 py-1 text-sm font-bold capitalize text-lagoon">{tour.category}</span>
+            {(tour.reviews_count ?? 0) > 0 && (
+              <>
+                <Stars value={Number(tour.rating ?? 0)} size={18} />
+                <span className="font-semibold text-ink">{Number(tour.rating ?? 0).toFixed(1)}</span>
+                <span>({tour.reviews_count} reviews)</span>
+              </>
+            )}
+            <span className="rounded-full bg-lagoon-light px-3 py-1 text-sm font-bold capitalize text-lagoon">{tour.category.replace("-", " ")}</span>
           </div>
 
           <dl className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
@@ -111,12 +116,14 @@ export default async function TourPage({ params }: { params: Params }) {
             <div className="rounded-3xl bg-lagoon-light/60 p-6">
               <h3 className="font-display text-2xl font-semibold">Included</h3>
               <ul className="mt-4 space-y-2">
+                {tour.includes.length === 0 && <li className="text-ink-soft">Shared with your quote.</li>}
                 {tour.includes.map((x) => <li key={x} className="flex gap-2"><Check className="mt-0.5 shrink-0 text-lagoon" size={18} /> {x}</li>)}
               </ul>
             </div>
             <div className="rounded-3xl bg-red-50 p-6">
               <h3 className="font-display text-2xl font-semibold">Not included</h3>
               <ul className="mt-4 space-y-2">
+                {tour.excludes.length === 0 && <li className="text-ink-soft">Shared with your quote.</li>}
                 {tour.excludes.map((x) => <li key={x} className="flex gap-2"><X className="mt-0.5 shrink-0 text-red-500" size={18} /> {x}</li>)}
               </ul>
             </div>
@@ -138,13 +145,22 @@ export default async function TourPage({ params }: { params: Params }) {
 
         <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
           <div className="rounded-3xl bg-ink p-6 text-white">
-            <p className="text-sm text-white/70">Starting from</p>
-            <p className="flex items-baseline gap-3">
-              <span className="font-display text-4xl font-semibold text-saffron">{formatPrice(tour.price)}</span>
-              {tour.old_price && tour.old_price > tour.price && <span className="text-white/50 line-through">{formatPrice(tour.old_price)}</span>}
-            </p>
-            <p className="text-sm text-white/70">per person, twin sharing</p>
-            <p className="mt-4 rounded-xl bg-white/10 px-4 py-3 text-sm">Online booking &amp; payment coming soon. Send an enquiry and we&apos;ll confirm availability.</p>
+            {tour.price > 0 ? (
+              <>
+                <p className="text-sm text-white/70">Starting from</p>
+                <p className="flex items-baseline gap-3">
+                  <span className="font-display text-4xl font-semibold text-saffron">{formatPrice(tour.price)}</span>
+                  {tour.old_price && tour.old_price > tour.price && <span className="text-white/50 line-through">{formatPrice(tour.old_price)}</span>}
+                </p>
+                <p className="text-sm text-white/70">per person</p>
+              </>
+            ) : (
+              <>
+                <p className="font-display text-3xl font-semibold text-saffron">Price on request</p>
+                <p className="mt-1 text-sm text-white/70">Depends on group size, vehicle and hotels. Get a free quote.</p>
+              </>
+            )}
+            <a href={whatsappLink(`Hi, I'd like a quote for ${tour.title}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5 w-full justify-center">Get a quote on WhatsApp</a>
           </div>
           <div className="rounded-3xl border border-sand-deep bg-white p-6">
             <h2 className="font-display text-2xl font-semibold">Enquire about this trip</h2>

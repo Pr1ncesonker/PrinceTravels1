@@ -1,19 +1,21 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  BadgeCheck,
   Compass,
   Headphones,
   HeartHandshake,
+  Bus,
+  CarFront,
+  Footprints,
   Landmark,
+  MapPinned,
   Mountain,
-  Palmtree,
   Quote,
-  Building2,
-  Trees,
-  Heart,
+  Route,
+  School,
   Wallet,
 } from "lucide-react";
+import { FLEET, SITE, whatsappLink } from "@/lib/site";
 import { getDestinations, getFeaturedTours, getPosts, getTestimonials } from "@/lib/data";
 import { formatDate } from "@/lib/format";
 import { SafeImage } from "@/components/SafeImage";
@@ -21,25 +23,24 @@ import { SearchForm } from "@/components/SearchForm";
 import { SectionHeading } from "@/components/SectionHeading";
 import { TourCard } from "@/components/TourCard";
 import { DestinationCard } from "@/components/DestinationCard";
-import { Stars } from "@/components/Stars";
 
-const HERO_IMAGE = "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=80";
-const ABOUT_IMAGE = "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80";
+const IMG = "https://travelwithbhawani.com/wp-content/uploads/2025/02";
+const HERO_IMAGE = `${IMG}/har-ki-pauri-haridwar-uttarakhand.jpg`;
+const ABOUT_IMAGE = `${IMG}/kedarnath-scaled.jpg`;
 
 const CATEGORY_TILES = [
-  { value: "adventure", label: "Adventure", icon: Mountain },
-  { value: "beach", label: "Beach", icon: Palmtree },
-  { value: "heritage", label: "Heritage", icon: Landmark },
-  { value: "honeymoon", label: "Honeymoon", icon: Heart },
-  { value: "nature", label: "Nature", icon: Trees },
-  { value: "city", label: "City break", icon: Building2 },
+  { value: "pilgrimage", label: "Pilgrimage", icon: Landmark },
+  { value: "hill-station", label: "Hill stations", icon: Mountain },
+  { value: "trek", label: "Treks", icon: Footprints },
+  { value: "day-trip", label: "Day trips", icon: MapPinned },
+  { value: "road-trip", label: "Road trips", icon: Route },
 ];
 
 const REASONS = [
-  { icon: BadgeCheck, title: "Hand-checked stays", text: "Every hotel and camp is visited by our team before it goes in a package." },
-  { icon: Wallet, title: "Honest pricing", text: "Clear inclusions and no surprise add-ons at checkout." },
-  { icon: Headphones, title: "24×7 trip support", text: "One WhatsApp number answered by a real person, day and night." },
-  { icon: HeartHandshake, title: "Flexible plans", text: "Change dates or tweak the itinerary — we build around you." },
+  { icon: Headphones, title: "24/7 support & flexible payments", text: "Call or WhatsApp us any time during your trip. Pay in a way that suits you." },
+  { icon: Wallet, title: "Custom itineraries, best price", text: "Every trip is planned around your dates, group and budget, at a fair price." },
+  { icon: HeartHandshake, title: "Experienced guides on request", text: "Local guides who know the temples, treks and stories of Uttarakhand." },
+  { icon: School, title: "School & group trips", text: "We organise school trips, corporate outings and large family groups." },
 ];
 
 export default async function Home() {
@@ -61,16 +62,16 @@ export default async function Home() {
         </div>
         <div className="container-x pt-24 pb-40 md:pt-32 md:pb-48">
           <div className="max-w-2xl text-white">
-            <span className="eyebrow !text-saffron">Explore India &amp; beyond</span>
+            <span className="eyebrow !text-saffron">Experience the best · Haridwar, Uttarakhand</span>
             <h1 className="font-display mt-5 text-5xl font-semibold leading-[1.05] md:text-7xl">
-              Holidays planned like you&apos;re <em className="text-saffron">royalty</em>.
+              Your yatra, planned the <em className="text-saffron">perfect</em> way.
             </h1>
             <p className="mt-6 max-w-xl text-lg text-white/80">
-              Curated tours to palaces, peaks and private islands — with every transfer, stay and surprise taken care of.
+              Chardham and Do Dham Yatra, Rishikesh, Mussoorie, Chopta and Manali — safe, reliable and affordable trips with our own vehicles and drivers.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/tours" className="btn btn-primary">Browse tours <ArrowRight size={18} /></Link>
-              <Link href="/contact" className="btn btn-ghost text-white">Talk to an expert</Link>
+              <Link href="/tours" className="btn btn-primary">See packages <ArrowRight size={18} /></Link>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost text-white">WhatsApp {SITE.phone}</a>
             </div>
           </div>
         </div>
@@ -81,7 +82,7 @@ export default async function Home() {
 
       {/* Trip types */}
       <section className="container-x py-20">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
           {CATEGORY_TILES.map(({ value, label, icon: Icon }) => (
             <Link
               key={value}
@@ -101,7 +102,7 @@ export default async function Home() {
       <section className="bg-sand py-20">
         <div className="container-x">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Top destinations" title="Where will you wake up next?" />
+            <SectionHeading eyebrow="Destinations" title="Sacred towns and Himalayan escapes" />
             <Link href="/destinations" className="btn btn-dark">All destinations <ArrowRight size={18} /></Link>
           </div>
           {featuredDestinations.length > 0 ? (
@@ -124,7 +125,7 @@ export default async function Home() {
       {/* Featured tours */}
       <section className="container-x py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="Popular packages" title="Trips our travellers love" text="Small groups, great guides and stays with character." />
+          <SectionHeading eyebrow="Popular packages" title="Yatras and tours our travellers love" text="Every package can be changed to fit your dates, group and budget." />
           <Link href="/tours" className="btn btn-ghost text-ink">View all tours <ArrowRight size={18} /></Link>
         </div>
         {tours.length > 0 ? (
@@ -141,19 +142,19 @@ export default async function Home() {
         <div className="container-x grid items-center gap-14 lg:grid-cols-2">
           <div className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem]">
-              <SafeImage src={ABOUT_IMAGE} alt="Traveller planning a trip with a map" sizes="(min-width: 1024px) 50vw, 100vw" />
+              <SafeImage src={ABOUT_IMAGE} alt="Kedarnath temple" sizes="(min-width: 1024px) 50vw, 100vw" />
             </div>
             <div className="absolute -bottom-6 right-4 rounded-3xl bg-saffron p-6 text-ink shadow-xl md:-right-6">
-              <p className="font-display text-5xl font-semibold">12+</p>
-              <p className="font-semibold">years of planning trips</p>
+              <p className="font-display text-5xl font-semibold">{SITE.years}</p>
+              <p className="font-semibold">years on Uttarakhand roads</p>
             </div>
           </div>
           <div>
             <SectionHeading
               light
-              eyebrow="Why PrinceTravels"
-              title="We sweat the details so you don't have to"
-              text="From the first call to the ride home, a single trip designer looks after your holiday."
+              eyebrow="Why Shree Yatraa"
+              title="Safe, reliable and affordable travel"
+              text="Our own fleet, experienced hill drivers and a team that has run family, pilgrimage, school and corporate trips for over 11 years."
             />
             <div className="mt-10 grid gap-6 sm:grid-cols-2">
               {REASONS.map(({ icon: Icon, title, text }) => (
@@ -166,9 +167,9 @@ export default async function Home() {
             </div>
             <dl className="mt-10 grid grid-cols-3 gap-6 border-t border-white/10 pt-8">
               {[
-                ["25k+", "Happy travellers"],
-                ["120+", "Curated tours"],
-                ["4.8/5", "Average rating"],
+                ["11+", "Years of service"],
+                ["2,000+", "Happy customers"],
+                ["24/7", "Support on the road"],
               ].map(([n, l]) => (
                 <div key={l}>
                   <dt className="font-display text-3xl font-semibold text-saffron">{n}</dt>
@@ -180,22 +181,41 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* Fleet */}
+      <section className="bg-sand py-20">
+        <div className="container-x">
+          <SectionHeading center eyebrow="Our fleet" title="Well-kept vehicles for every group size" text="Every vehicle comes with an experienced driver who knows the hill roads." />
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {FLEET.map((v) => (
+              <div key={v.name} className="rounded-3xl bg-white p-6 text-center">
+                <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-lagoon-light text-lagoon">
+                  {v.name === "Tempo Traveller" ? <Bus size={26} /> : <CarFront size={26} />}
+                </span>
+                <h3 className="mt-4 text-lg font-bold">{v.name}</h3>
+                <p className="text-sm font-semibold text-saffron">{v.seats}</p>
+                <p className="mt-2 text-sm text-ink-soft">{v.use}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Testimonials */}
       {testimonials.length > 0 && (
         <section className="container-x py-20">
-          <SectionHeading center eyebrow="Traveller stories" title="Postcards from our guests" />
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <SectionHeading center eyebrow="Traveller stories" title="What our travellers say" />
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {testimonials.map((t) => (
               <figure key={t.id} className="flex flex-col rounded-3xl bg-sand p-8">
                 <Quote className="text-saffron" size={36} />
                 <blockquote className="mt-4 flex-1 text-lg leading-relaxed text-ink">{t.quote}</blockquote>
                 <figcaption className="mt-6 flex items-center gap-4">
-                  <span className="relative size-12 overflow-hidden rounded-full">
-                    <SafeImage src={t.avatar_url} alt={t.name} sizes="48px" />
+                  <span className="grid size-12 place-items-center rounded-full bg-saffron font-display text-xl font-semibold text-ink">
+                    {t.name.charAt(0)}
                   </span>
                   <span>
                     <span className="block font-bold">{t.name}</span>
-                    <span className="flex items-center gap-2 text-sm text-ink-soft">{t.location} · <Stars value={t.rating} size={12} /></span>
+                    <span className="flex items-center gap-2 text-sm text-ink-soft">{t.location}</span>
                   </span>
                 </figcaption>
               </figure>
@@ -209,9 +229,12 @@ export default async function Home() {
         <div className="relative overflow-hidden rounded-[2.5rem] bg-lagoon px-8 py-14 text-white md:px-16">
           <Compass className="absolute -right-10 -top-10 text-white/10" size={260} />
           <div className="relative max-w-2xl">
-            <h2 className="font-display text-3xl font-semibold md:text-5xl">Can&apos;t find the perfect trip?</h2>
-            <p className="mt-4 text-lg text-white/80">Tell us your dates, budget and dream list. We&apos;ll send a custom itinerary within 24 hours — free.</p>
-            <Link href="/contact" className="btn btn-primary mt-8">Design my trip <ArrowRight size={18} /></Link>
+            <h2 className="font-display text-3xl font-semibold md:text-5xl">Planning a yatra or a group trip?</h2>
+            <p className="mt-4 text-lg text-white/80">Tell us your dates, number of people and places you want to see. We&apos;ll send a custom plan and price — free.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Chat on WhatsApp <ArrowRight size={18} /></a>
+              <Link href="/contact" className="btn btn-ghost text-white">Send an enquiry</Link>
+            </div>
           </div>
         </div>
       </section>
@@ -220,8 +243,8 @@ export default async function Home() {
       {posts.length > 0 && (
         <section className="container-x py-20">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <SectionHeading eyebrow="Travel journal" title="Tips, guides & inspiration" />
-            <Link href="/blog" className="btn btn-ghost text-ink">Read the journal <ArrowRight size={18} /></Link>
+            <SectionHeading eyebrow="Travel blog" title="Yatra tips and guides" />
+            <Link href="/blog" className="btn btn-ghost text-ink">Read the blog <ArrowRight size={18} /></Link>
           </div>
           <div className="mt-12 grid gap-7 md:grid-cols-3">
             {posts.map((p) => (

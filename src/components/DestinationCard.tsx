@@ -26,7 +26,7 @@ export function DestinationCard({
       <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-white">
         <div>
-          <p className="text-sm font-semibold text-saffron">{destination.country}</p>
+          <p className="text-sm font-semibold text-saffron">{destination.region ?? destination.country}</p>
           <h3 className="font-display text-2xl font-semibold md:text-3xl">{destination.name}</h3>
           {tourCount !== undefined && (
             <p className="mt-1 text-sm text-white/80">{tourCount} {tourCount === 1 ? "tour" : "tours"}</p>

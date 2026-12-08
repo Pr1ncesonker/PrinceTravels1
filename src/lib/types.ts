@@ -34,7 +34,7 @@ export type Tour = {
   itinerary: ItineraryDay[];
   featured: boolean;
   published: boolean;
-  destination?: Pick<Destination, "name" | "slug" | "country"> | null;
+  destination?: Pick<Destination, "name" | "slug" | "country" | "region"> | null;
 };
 
 export type Testimonial = {
@@ -81,10 +81,9 @@ export type Profile = {
 };
 
 export const CATEGORIES = [
-  { value: "adventure", label: "Adventure" },
-  { value: "beach", label: "Beach" },
-  { value: "heritage", label: "Heritage" },
-  { value: "honeymoon", label: "Honeymoon" },
-  { value: "nature", label: "Nature" },
-  { value: "city", label: "City break" },
+  { value: "pilgrimage", label: "Pilgrimage" },
+  { value: "hill-station", label: "Hill station" },
+  { value: "trek", label: "Trek" },
+  { value: "day-trip", label: "Day trip" },
+  { value: "road-trip", label: "Road trip" },
 ] as const;

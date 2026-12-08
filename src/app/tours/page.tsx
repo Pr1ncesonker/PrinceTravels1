@@ -38,14 +38,14 @@ export default async function ToursPage({ searchParams }: { searchParams: SP }) 
 
   return (
     <>
-      <PageHero title="Find your next journey" subtitle="Filter by place, style, length and budget." crumbs={[{ label: "Tours" }]} />
+      <PageHero title="Find your next journey" subtitle="Yatras, hill stations, treks and day trips from Haridwar." crumbs={[{ label: "Tours" }]} />
       <div className="container-x grid gap-10 py-16 lg:grid-cols-[18rem_1fr]">
         <aside>
           <form className="space-y-5 rounded-3xl bg-sand p-6 lg:sticky lg:top-28">
             <h2 className="font-display text-xl font-semibold">Filter tours</h2>
             <div>
               <label className="label" htmlFor="f-q">Keyword</label>
-              <input id="f-q" name="q" defaultValue={values.q} placeholder="e.g. houseboat" className="field" />
+              <input id="f-q" name="q" defaultValue={values.q} placeholder="e.g. Kedarnath" className="field" />
             </div>
             <div>
               <label className="label" htmlFor="f-dest">Destination</label>
@@ -69,19 +69,10 @@ export default async function ToursPage({ searchParams }: { searchParams: SP }) 
               <label className="label" htmlFor="f-days">Max duration</label>
               <select id="f-days" name="days" defaultValue={values.days} className="field">
                 <option value="">Any length</option>
+                <option value="1">Day trips</option>
                 <option value="5">Up to 5 days</option>
                 <option value="7">Up to 7 days</option>
                 <option value="10">Up to 10 days</option>
-              </select>
-            </div>
-            <div>
-              <label className="label" htmlFor="f-budget">Max budget (per person)</label>
-              <select id="f-budget" name="budget" defaultValue={values.budget} className="field">
-                <option value="">Any budget</option>
-                <option value="25000">₹25,000</option>
-                <option value="50000">₹50,000</option>
-                <option value="100000">₹1,00,000</option>
-                <option value="200000">₹2,00,000</option>
               </select>
             </div>
             <input type="hidden" name="sort" value={values.sort} />
@@ -97,10 +88,7 @@ export default async function ToursPage({ searchParams }: { searchParams: SP }) 
               <label htmlFor="sort" className="text-sm font-semibold">Sort by</label>
               <select id="sort" name="sort" defaultValue={values.sort} className="field !w-auto !py-2">
                 <option value="">Recommended</option>
-                <option value="price-asc">Price: low to high</option>
-                <option value="price-desc">Price: high to low</option>
                 <option value="duration">Shortest first</option>
-                <option value="rating">Top rated</option>
               </select>
               <button className="btn btn-ghost !py-2 text-ink">Go</button>
             </form>

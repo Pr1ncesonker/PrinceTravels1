@@ -1,39 +1,53 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, Globe2, Leaf, Users } from "lucide-react";
+import { Bus, Headphones, Route, School, ShieldCheck, Users } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { SafeImage } from "@/components/SafeImage";
 import { SectionHeading } from "@/components/SectionHeading";
+import { FLEET, SITE, whatsappLink } from "@/lib/site";
 
-export const metadata: Metadata = { title: "About us" };
+export const metadata: Metadata = {
+  title: "About us",
+  description: "Shree Yatraa by Bhawani Travels — over 11 years of Chardham, Uttarakhand and Himachal trips from Haridwar.",
+};
 
 const VALUES = [
-  { icon: Users, title: "Small groups", text: "Most departures cap at 16 guests so every guide knows your name." },
-  { icon: Leaf, title: "Travel lightly", text: "We favour locally owned stays and guides, and offset every flight we book." },
-  { icon: Globe2, title: "Local experts", text: "Partners in every destination who know the back roads and the best chai." },
-  { icon: Award, title: "Award-worthy service", text: "A single trip designer from first call to your ride home." },
+  { icon: Headphones, title: "24/7 support & flexible payments", text: "Someone from our team is a call or WhatsApp away throughout your trip." },
+  { icon: Route, title: "Custom itineraries", text: "Your dates, your group, your pace — with a best price guarantee." },
+  { icon: Users, title: "Expert guides on request", text: "Experienced local guides for temples, treks and sightseeing." },
+  { icon: School, title: "School trip organiser", text: "Safe, well-planned school, college and corporate group tours." },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="About PrinceTravels" subtitle="A small team of travellers planning big, beautiful trips." crumbs={[{ label: "About" }]} />
+      <PageHero title="About Shree Yatraa" subtitle="Safe, reliable and affordable travel from Haridwar." crumbs={[{ label: "About" }]} />
       <section className="container-x grid items-center gap-12 py-20 lg:grid-cols-2">
         <div className="relative aspect-[5/4] overflow-hidden rounded-[2.5rem]">
-          <SafeImage src="https://images.unsplash.com/photo-1530521954074-e64f6810b32d?auto=format&fit=crop&w=1200&q=80" alt="Travellers with backpacks" sizes="(min-width: 1024px) 50vw, 100vw" />
+          <SafeImage src="https://travelwithbhawani.com/wp-content/uploads/2025/02/Tunganath-Trek-Uttarakhand.webp" alt="Tungnath temple trek" sizes="(min-width: 1024px) 50vw, 100vw" />
         </div>
         <div>
-          <SectionHeading eyebrow="Our story" title="Started with one road trip, now thousands" />
+          <SectionHeading eyebrow="Our story" title={`${SITE.years} years of yatras and journeys`} />
           <div className="prose-tour mt-6 text-lg text-ink-soft">
-            <p>PrinceTravels began when a group of friends planned a Rajasthan road trip so well that other people started asking us to plan theirs.</p>
-            <p>Today we design holidays across India, South-East Asia, the Middle East and Europe — but we still plan each one as if we were going ourselves.</p>
+            <p>
+              Shree Yatraa is run by {SITE.legalName}, based in Haripur Kalan, Haridwar. For over 11 years we have taken families,
+              pilgrims, schools and companies across Uttarakhand and Himachal Pradesh.
+            </p>
+            <p>
+              We run our own well-maintained fleet — from Swift Dzire and Innova to Tempo Travellers of up to 26 seats — with
+              experienced drivers who know the hill roads to Kedarnath, Badrinath, Gangotri and Yamunotri.
+            </p>
+            <p>Pilgrimage, adventure or a relaxed holiday: tell us how you want to travel, and we plan the rest.</p>
           </div>
-          <Link href="/tours" className="btn btn-primary mt-8">See our tours</Link>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/tours" className="btn btn-primary">See our packages</Link>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-dark">WhatsApp us</a>
+          </div>
         </div>
       </section>
       <section className="bg-sand py-20">
         <div className="container-x">
-          <SectionHeading center eyebrow="What we believe" title="How we travel" />
+          <SectionHeading center eyebrow="Why choose us" title="What you can count on" />
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {VALUES.map(({ icon: Icon, title, text }) => (
               <div key={title} className="rounded-3xl bg-white p-7">
@@ -44,6 +58,26 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
+      </section>
+      <section className="container-x py-20">
+        <SectionHeading eyebrow="Our fleet" title="Vehicles for every group" />
+        <div className="mt-10 overflow-hidden rounded-3xl border border-sand-deep">
+          <table className="w-full text-left">
+            <thead className="bg-sand text-sm uppercase tracking-wider text-ink-soft">
+              <tr><th className="p-4">Vehicle</th><th className="p-4">Seats</th><th className="hidden p-4 sm:table-cell">Best for</th></tr>
+            </thead>
+            <tbody>
+              {FLEET.map((v) => (
+                <tr key={v.name} className="border-t border-sand-deep">
+                  <td className="flex items-center gap-3 p-4 font-semibold"><Bus size={18} className="text-lagoon" /> {v.name}</td>
+                  <td className="p-4">{v.seats}</td>
+                  <td className="hidden p-4 text-ink-soft sm:table-cell">{v.use}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-6 flex items-center gap-2 text-ink-soft"><ShieldCheck size={18} className="text-lagoon" /> All vehicles come with an experienced driver; tolls, parking and fuel are covered in our package quotes.</p>
       </section>
     </>
   );
