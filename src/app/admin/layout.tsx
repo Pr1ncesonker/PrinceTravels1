@@ -4,8 +4,12 @@ import { getSession } from "@/lib/data";
 
 const NAV = [
   { href: "/admin", label: "Dashboard" },
-  { href: "/admin/tours", label: "Tours" },
+  { href: "/admin/bookings", label: "Bookings" },
   { href: "/admin/enquiries", label: "Enquiries" },
+  { href: "/admin/tours", label: "Tours" },
+  { href: "/admin/destinations", label: "Destinations" },
+  { href: "/admin/posts", label: "Blog" },
+  { href: "/admin/reviews", label: "Reviews" },
   { href: "/admin/customers", label: "Customers" },
   { href: "/admin/subscribers", label: "Subscribers" },
 ];

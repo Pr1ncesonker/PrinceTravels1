@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { signIn, signUp } from "@/app/actions/auth";
+import { requestPasswordReset, signIn, signUp, updatePassword } from "@/app/actions/auth";
 import { FormMessage } from "./FormMessage";
 import { SubmitButton } from "./SubmitButton";
 
@@ -16,7 +16,10 @@ export function LoginForm({ next }: { next?: string }) {
         <input id="email" name="email" type="email" autoComplete="email" required className="field" />
       </div>
       <div>
-        <label className="label" htmlFor="password">Password</label>
+        <div className="flex items-baseline justify-between">
+          <label className="label" htmlFor="password">Password</label>
+          <Link href="/forgot-password" className="text-sm font-semibold text-lagoon">Forgot password?</Link>
+        </div>
         <input id="password" name="password" type="password" autoComplete="current-password" required className="field" />
       </div>
       <FormMessage state={state} />
@@ -50,6 +53,42 @@ export function SignupForm() {
       <p className="text-center text-sm text-ink-soft">
         Already have an account? <Link href="/login" className="font-bold text-lagoon">Sign in</Link>
       </p>
+    </form>
+  );
+}
+
+export function ForgotPasswordForm() {
+  const [state, action] = useActionState(requestPasswordReset, undefined);
+  if (state?.success) return <FormMessage state={state} />;
+  return (
+    <form action={action} className="space-y-4">
+      <div>
+        <label className="label" htmlFor="email">Email</label>
+        <input id="email" name="email" type="email" autoComplete="email" required className="field" />
+      </div>
+      <FormMessage state={state} />
+      <SubmitButton className="btn btn-dark w-full" pendingText="Sending…">Send reset link</SubmitButton>
+      <p className="text-center text-sm text-ink-soft">
+        Remembered it? <Link href="/login" className="font-bold text-lagoon">Sign in</Link>
+      </p>
+    </form>
+  );
+}
+
+export function ResetPasswordForm() {
+  const [state, action] = useActionState(updatePassword, undefined);
+  return (
+    <form action={action} className="space-y-4">
+      <div>
+        <label className="label" htmlFor="password">New password</label>
+        <input id="password" name="password" type="password" autoComplete="new-password" minLength={8} required className="field" />
+      </div>
+      <div>
+        <label className="label" htmlFor="confirm">Repeat new password</label>
+        <input id="confirm" name="confirm" type="password" autoComplete="new-password" minLength={8} required className="field" />
+      </div>
+      <FormMessage state={state} />
+      <SubmitButton className="btn btn-dark w-full" pendingText="Saving…">Save new password</SubmitButton>
     </form>
   );
 }

@@ -43,6 +43,15 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
+      <div className="container-x pb-16">
+        <iframe
+          title="Map: Bhawani Travels, Haripur Kalan, Haridwar"
+          src="https://www.google.com/maps?q=Umiya+Dham+Ashram,+Haripur+Kalan,+Haridwar&output=embed"
+          className="h-80 w-full rounded-3xl border-0"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
     </>
   );
 }

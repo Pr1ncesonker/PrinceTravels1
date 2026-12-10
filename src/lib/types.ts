@@ -44,6 +44,39 @@ export type Testimonial = {
   quote: string;
   rating: number;
   avatar_url: string | null;
+  approved: boolean;
+  tour_id: string | null;
+  user_id: string | null;
+  created_at: string;
+  tour?: Pick<Tour, "title" | "slug"> | null;
+};
+
+export type BookingStatus = "pending" | "confirmed" | "completed" | "cancelled";
+
+export type Booking = {
+  id: string;
+  reference: string;
+  kind: "tour" | "taxi";
+  tour_id: string | null;
+  user_id: string | null;
+  name: string;
+  email: string;
+  phone: string;
+  travel_date: string;
+  return_date: string | null;
+  adults: number;
+  children: number;
+  vehicle: string | null;
+  pickup: string | null;
+  drop_point: string | null;
+  hotel_category: string | null;
+  message: string | null;
+  status: BookingStatus;
+  quoted_amount: number | null;
+  admin_note: string | null;
+  created_at: string;
+  updated_at: string;
+  tour?: Pick<Tour, "title" | "slug"> | null;
 };
 
 export type Post = {

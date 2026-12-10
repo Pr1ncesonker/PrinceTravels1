@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { deleteTour } from "@/app/actions/admin";
 import type { Tour } from "@/lib/types";
 import { TourForm } from "@/components/TourForm";
+import { ConfirmButton } from "@/components/ConfirmButton";
 
 export const metadata = { title: "Edit tour" };
 
@@ -23,7 +24,7 @@ export default async function EditTour({ params }: { params: Promise<{ id: strin
           <Link href={`/tours/${tour.slug}`} className="btn btn-ghost text-ink">View live</Link>
           <form action={deleteTour}>
             <input type="hidden" name="id" value={tour.id} />
-            <button className="btn bg-red-600 text-white hover:bg-red-700">Delete</button>
+            <ConfirmButton message="Delete this tour? This cannot be undone." className="btn bg-red-600 text-white hover:bg-red-700">Delete</ConfirmButton>
           </form>
         </div>
       </div>

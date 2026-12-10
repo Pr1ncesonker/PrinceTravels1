@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check, Clock, Gauge, MapPin, Users, X } from "lucide-react";
-import { getTourBySlug, getTours } from "@/lib/data";
-import { formatDuration, formatPrice } from "@/lib/format";
-import { whatsappLink } from "@/lib/site";
+import { getTourBySlug, getTourReviews, getTours } from "@/lib/data";
+import { formatDate, formatDuration, formatPrice } from "@/lib/format";
 import { PageHero } from "@/components/PageHero";
 import { SafeImage } from "@/components/SafeImage";
 import { Stars } from "@/components/Stars";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import { BookingForm } from "@/components/BookingForm";
+import { ReviewForm } from "@/components/ReviewForm";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE, whatsappLink } from "@/lib/site";
 import { WishlistButton } from "@/components/WishlistButton";
 import { TourCard } from "@/components/TourCard";
 
@@ -31,7 +33,8 @@ export default async function TourPage({ params }: { params: Params }) {
   const tour = await getTourBySlug(slug);
   if (!tour) notFound();
 
-  const related = (await getTours({ category: tour.category }, 4)).filter((t) => t.id !== tour.id).slice(0, 3);
+  const [relatedAll, reviews] = await Promise.all([getTours({ category: tour.category }, 4), getTourReviews(tour.id)]);
+  const related = relatedAll.filter((t) => t.id !== tour.id).slice(0, 3);
 
   const facts = [
     { icon: Clock, label: "Duration", value: formatDuration(tour.duration_days) },
@@ -160,20 +163,61 @@ export default async function TourPage({ params }: { params: Params }) {
                 <p className="mt-1 text-sm text-white/70">Depends on group size, vehicle and hotels. Get a free quote.</p>
               </>
             )}
-            <a href={whatsappLink(`Hi, I'd like a quote for ${tour.title}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5 w-full justify-center">Get a quote on WhatsApp</a>
+            <a href={whatsappLink(`Hi, I'd like a quote for ${tour.title}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-5 w-full justify-center">Ask on WhatsApp</a>
+            <a href="#book" className="btn btn-ghost mt-3 w-full justify-center text-white">Book this trip</a>
           </div>
-          <div className="rounded-3xl border border-sand-deep bg-white p-6">
-            <h2 className="font-display text-2xl font-semibold">Enquire about this trip</h2>
+          <div id="book" className="scroll-mt-28 rounded-3xl border border-sand-deep bg-white p-6">
+            <h2 className="font-display text-2xl font-semibold">Book this trip</h2>
+            <p className="mt-1 text-sm text-ink-soft">Send your dates — we confirm availability and price before you pay anything.</p>
             <div className="mt-5">
-              <EnquiryForm
-                compact
-                tourId={tour.id}
-              />
+              <BookingForm kind="tour" tourId={tour.id} tourTitle={tour.title} />
             </div>
           </div>
           <WishlistButton tourId={tour.id} path={`/tours/${tour.slug}`} />
         </aside>
       </div>
+
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "TouristTrip",
+          name: tour.title,
+          description: tour.summary ?? tour.description ?? undefined,
+          image: tour.image_url ?? undefined,
+          url: `${SITE.url}/tours/${tour.slug}`,
+          provider: { "@type": "TravelAgency", name: SITE.name, telephone: SITE.phone },
+          itinerary: {
+            "@type": "ItemList",
+            itemListElement: tour.itinerary.map((d) => ({ "@type": "ListItem", position: d.day, name: d.title, description: d.details })),
+          },
+          ...(tour.price > 0 ? { offers: { "@type": "Offer", price: tour.price, priceCurrency: "INR" } } : {}),
+          ...((tour.reviews_count ?? 0) > 0
+            ? { aggregateRating: { "@type": "AggregateRating", ratingValue: tour.rating, reviewCount: tour.reviews_count } }
+            : {}),
+        }}
+      />
+      <section className="container-x pb-16">
+        <h2 className="font-display text-3xl font-semibold">Traveller reviews</h2>
+        {reviews.length === 0 ? (
+          <p className="mt-3 text-ink-soft">No reviews for this trip yet.</p>
+        ) : (
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {reviews.map((r) => (
+              <figure key={r.id} className="rounded-3xl bg-sand p-6">
+                <Stars value={r.rating} />
+                <blockquote className="mt-3 text-ink">&ldquo;{r.quote}&rdquo;</blockquote>
+                <figcaption className="mt-4 text-sm text-ink-soft">
+                  <span className="font-bold text-ink">{r.name}</span>
+                  {r.location && ` · ${r.location}`} · {formatDate(r.created_at)}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+        <div className="mt-8 max-w-2xl">
+          <ReviewForm tourId={tour.id} path={`/tours/${tour.slug}`} />
+        </div>
+      </section>
 
       {related.length > 0 && (
         <section className="bg-sand py-16">

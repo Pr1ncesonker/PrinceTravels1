@@ -9,7 +9,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
   const [open, setOpen] = useState(false);
   const authLink = useAuthLink();
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="grid size-10 place-items-center rounded-full bg-ink text-white">
         {open ? <X size={20} /> : <Menu size={20} />}
       </button>

@@ -38,5 +38,5 @@ export async function proxy(request: NextRequest) {
 // Only signed-in areas need the session refreshed on the server. Public pages
 // are pre-built, and the browser keeps its own session fresh.
 export const config = {
-  matcher: ["/account/:path*", "/admin/:path*", "/login", "/signup"],
+  matcher: ["/account/:path*", "/admin/:path*", "/login", "/signup", "/reset-password"],
 };

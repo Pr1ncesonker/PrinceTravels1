@@ -3,7 +3,9 @@ import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { MobileCallBar } from "@/components/MobileCallBar";
 import { SITE } from "@/lib/site";
+import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -21,6 +23,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main className="flex-1">{children}</main>
         <SiteFooter />
         <WhatsAppButton />
+        <MobileCallBar />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "TravelAgency",
+            name: SITE.name,
+            alternateName: SITE.legalName,
+            url: SITE.url,
+            telephone: SITE.phone,
+            email: SITE.email,
+            address: { "@type": "PostalAddress", streetAddress: SITE.address, addressLocality: "Haridwar", addressRegion: "Uttarakhand", postalCode: "249401", addressCountry: "IN" },
+            areaServed: ["Uttarakhand", "Himachal Pradesh"],
+            sameAs: [SITE.instagram],
+          }}
+        />
       </body>
     </html>
   );

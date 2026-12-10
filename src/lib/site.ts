@@ -25,3 +25,6 @@ export const FLEET = [
   { name: "Innova", seats: "7 seats", use: "Comfort for long drives" },
   { name: "Tempo Traveller", seats: "13, 17, 20 or 26 seats", use: "Groups, school and corporate trips" },
 ];
+
+export const VEHICLE_OPTIONS = ["Swift Dzire", "Ertiga", "Bolero", "Innova", "Tempo Traveller (13 seats)", "Tempo Traveller (17 seats)", "Tempo Traveller (20 seats)", "Tempo Traveller (26 seats)"];
+export const HOTEL_OPTIONS = ["Budget", "Standard (3-star)", "Premium (4-star)", "No hotel needed"];

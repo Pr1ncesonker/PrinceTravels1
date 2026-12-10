@@ -16,7 +16,7 @@ export function PageHero({
   return (
     <section className="relative isolate overflow-hidden bg-ink">
       <div className="absolute inset-0 -z-10 opacity-60">
-        <SafeImage src={image ?? "https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=2000&q=80"} alt="" priority />
+        <SafeImage src={image ?? "https://travelwithbhawani.com/wp-content/uploads/2025/02/ganga-ghat-haridwar-uttarakhand.jpg"} alt="" priority />
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/70 to-ink/20" />
       <div className="container-x py-20 text-white md:py-28">

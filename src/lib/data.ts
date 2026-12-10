@@ -119,7 +119,21 @@ async function getDestinationBySlugUncached(slug: string) {
 async function getTestimonialsUncached() {
   const supabase = publicClient();
   if (!supabase) return [];
-  const { data, error } = await supabase.from("testimonials").select("*").order("created_at");
+  const { data, error } = await supabase.from("testimonials").select("*").eq("approved", true).order("created_at", { ascending: false }).limit(8);
+  if (error) throw new Error(error.message);
+  return (data ?? []) as Testimonial[];
+}
+
+async function getTourReviewsUncached(tourId: string) {
+  const supabase = publicClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from("testimonials")
+    .select("*")
+    .eq("approved", true)
+    .eq("tour_id", tourId)
+    .order("created_at", { ascending: false })
+    .limit(20);
   if (error) throw new Error(error.message);
   return (data ?? []) as Testimonial[];
 }
@@ -127,7 +141,7 @@ async function getTestimonialsUncached() {
 async function getPostsUncached(limit?: number) {
   const supabase = publicClient();
   if (!supabase) return [];
-  let query = supabase.from("posts").select("*").order("published_at", { ascending: false });
+  let query = supabase.from("posts").select("*").lte("published_at", new Date().toISOString()).order("published_at", { ascending: false });
   if (limit) query = query.limit(limit);
   const { data, error } = await query;
   if (error) throw new Error(error.message);
@@ -137,7 +151,7 @@ async function getPostsUncached(limit?: number) {
 async function getPostBySlugUncached(slug: string) {
   const supabase = publicClient();
   if (!supabase) return null;
-  const { data, error } = await supabase.from("posts").select("*").eq("slug", slug).maybeSingle();
+  const { data, error } = await supabase.from("posts").select("*").eq("slug", slug).lte("published_at", new Date().toISOString()).maybeSingle();
   if (error) throw new Error(error.message);
   return (data as Post | null) ?? null;
 }
@@ -162,6 +176,7 @@ export const getTourBySlug = safe(unstable_cache(getTourBySlugUncached, ["getTou
 export const getDestinations = safe(unstable_cache(getDestinationsUncached, ["getDestinations"], CACHE), []);
 export const getDestinationBySlug = safe(unstable_cache(getDestinationBySlugUncached, ["getDestinationBySlug"], CACHE), null);
 export const getTestimonials = safe(unstable_cache(getTestimonialsUncached, ["getTestimonials"], CACHE), []);
+export const getTourReviews = safe(unstable_cache(getTourReviewsUncached, ["getTourReviews"], CACHE), []);
 export const getPosts = safe(unstable_cache(getPostsUncached, ["getPosts"], CACHE), []);
 export const getPostBySlug = safe(unstable_cache(getPostBySlugUncached, ["getPostBySlug"], CACHE), null);
 

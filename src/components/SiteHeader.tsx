@@ -6,11 +6,11 @@ import { MobileMenu } from "./MobileMenu";
 import { SITE, whatsappLink } from "@/lib/site";
 
 const LINKS = [
-  { href: "/", label: "Home" },
   { href: "/tours", label: "Tours" },
+  { href: "/taxi", label: "Taxi" },
   { href: "/destinations", label: "Destinations" },
+  { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
@@ -31,14 +31,14 @@ export function SiteHeader() {
       <div className="relative border-b border-sand-deep bg-white/95 backdrop-blur">
         <div className="container-x flex h-20 items-center justify-between gap-6">
           <Logo />
-          <nav className="hidden items-center gap-8 lg:flex">
+          <nav className="hidden items-center gap-6 xl:flex">
             {LINKS.map((l) => (
               <Link key={l.href} href={l.href} className="font-semibold text-ink transition hover:text-lagoon">
                 {l.label}
               </Link>
             ))}
           </nav>
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-3 xl:flex">
             <AuthLink />
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn btn-primary">Plan a trip</a>
           </div>

@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 export function SiteFooter() {
   return (
     <footer className="mt-auto bg-ink text-white">
-      <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+      <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-5">
         <div className="space-y-4">
           <Logo light />
           <p className="text-white/70">
@@ -23,6 +23,18 @@ export function SiteFooter() {
             <li><Link href="/tours?category=day-trip" className="hover:text-saffron">Day trips</Link></li>
             <li><Link href="/gallery" className="hover:text-saffron">Gallery</Link></li>
             <li><Link href="/blog" className="hover:text-saffron">Travel blog</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-display text-lg font-semibold">Help</h4>
+          <ul className="mt-4 space-y-2 text-white/70">
+            <li><Link href="/taxi" className="hover:text-saffron">Taxi &amp; Tempo Traveller</Link></li>
+            <li><Link href="/services" className="hover:text-saffron">Our services</Link></li>
+            <li><Link href="/faq" className="hover:text-saffron">FAQ</Link></li>
+            <li><Link href="/about" className="hover:text-saffron">About us</Link></li>
+            <li><Link href="/terms" className="hover:text-saffron">Terms &amp; conditions</Link></li>
+            <li><Link href="/cancellation-policy" className="hover:text-saffron">Cancellation &amp; refunds</Link></li>
+            <li><Link href="/privacy" className="hover:text-saffron">Privacy policy</Link></li>
           </ul>
         </div>
         <div>
@@ -42,7 +54,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col justify-between gap-2 py-6 text-sm text-white/60 md:flex-row">
           <p>© {new Date().getFullYear()} {SITE.name} by {SITE.legalName}. All rights reserved.</p>
-          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-saffron">Instagram @bhawanitravels_</a>
+          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className="pb-16 hover:text-saffron md:pb-0">Instagram @bhawanitravels_</a>
         </div>
       </div>
     </footer>

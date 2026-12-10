@@ -19,7 +19,10 @@ export default async function AdminEnquiries({ searchParams }: { searchParams: P
 
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-4xl font-semibold">Enquiries</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-4xl font-semibold">Enquiries</h1>
+        <a download href="/admin/export/enquiries" className="btn btn-ghost text-ink">Download CSV</a>
+      </div>
       <div className="flex flex-wrap gap-2">
         {FILTERS.map((f) => (
           <Link key={f} href={`/admin/enquiries?status=${f}`} className={`rounded-full px-4 py-2 text-sm font-bold capitalize ${status === f ? "bg-ink text-white" : "bg-white"}`}>

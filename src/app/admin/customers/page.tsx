@@ -13,7 +13,10 @@ export default async function AdminCustomers() {
   const users = (data ?? []) as (Profile & { created_at: string })[];
   return (
     <div className="space-y-6">
-      <h1 className="font-display text-4xl font-semibold">Customers</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="font-display text-4xl font-semibold">Customers</h1>
+        <a download href="/admin/export/customers" className="btn btn-ghost text-ink">Download CSV</a>
+      </div>
       <div className="overflow-x-auto rounded-3xl bg-white">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead className="border-b border-sand-deep text-xs uppercase tracking-wider text-ink-soft">
