@@ -20,6 +20,9 @@ export function EnquiryForm({
   if (state?.success) return <FormMessage state={state} />;
   return (
     <form action={action} className="space-y-4">
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
       {tourId && <input type="hidden" name="tour_id" value={tourId} />}
       <div className={`grid gap-4 ${compact ? "" : "sm:grid-cols-2"}`}>
         <div>

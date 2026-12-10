@@ -34,6 +34,11 @@ export async function createBooking(_: BookingState, formData: FormData): Promis
   const supabase = await createClient();
   if (!supabase) return { error: "The database is not connected yet." };
 
+  // Hidden field only bots fill in: pretend it worked and store nothing.
+  if (String(formData.get("website") ?? "")) {
+    return { success: "Booking request received! We'll call or WhatsApp you within a few hours.", reference: newReference() };
+  }
+
   const kind = formData.get("kind") === "taxi" ? "taxi" : "tour";
   const name = text(formData, "name", 120);
   const email = text(formData, "email", 200);
@@ -81,6 +86,7 @@ export async function createBooking(_: BookingState, formData: FormData): Promis
         reference,
       };
     }
+    if (error.code === "P0001") return { error: error.message };
     if (error.code !== "23505") return { error: "We couldn't save your request. Please try again or WhatsApp us." };
   }
   return { error: "We couldn't save your request. Please try again." };
@@ -118,7 +124,7 @@ export async function submitReview(_: FormState, formData: FormData): Promise<Fo
     user_id: user.id,
     approved: false,
   });
-  if (error) return { error: "We couldn't save your review. Please try again." };
+  if (error) return { error: error.code === "P0001" ? error.message : "We couldn't save your review. Please try again." };
   revalidatePath("/account");
   return { success: "Thank you! Your review will appear once our team has checked it." };
 }

@@ -40,6 +40,9 @@ export function BookingForm({ kind, tourId, tourTitle }: { kind: "tour" | "taxi"
   return (
     <form action={action} className="space-y-4">
       <input type="hidden" name="kind" value={kind} />
+      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+        <label>Leave this empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
+      </div>
       {tourId && <input type="hidden" name="tour_id" value={tourId} />}
       <div>
         <label className="label" htmlFor="bk-name">Full name</label>

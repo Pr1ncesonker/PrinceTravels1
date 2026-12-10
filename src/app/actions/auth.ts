@@ -4,19 +4,23 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { SITE } from "@/lib/site";
+import { safePath } from "@/lib/format";
 
 export type FormState = { error?: string; success?: string } | undefined;
 
 function safeNext(value: FormDataEntryValue | null) {
-  const next = String(value ?? "");
-  return next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+  return safePath(String(value ?? ""), "/account");
 }
 
+// Email links always point at the real site address. The request's Host header
+// is only trusted on a developer's own machine, so a forged header can't send
+// sign-up or reset links to someone else's website.
 async function siteOrigin() {
-  const h = await headers();
-  const host = h.get("x-forwarded-host") ?? h.get("host");
-  const proto = h.get("x-forwarded-proto") ?? (host?.startsWith("localhost") ? "http" : "https");
-  return host ? `${proto}://${host}` : "https://shreeyatraa.com";
+  const configured = process.env.NEXT_PUBLIC_SITE_URL || SITE.url;
+  if (process.env.NODE_ENV === "production") return configured;
+  const host = (await headers()).get("host") ?? "";
+  return /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(host) ? `http://${host}` : configured;
 }
 
 export async function signIn(_: FormState, formData: FormData): Promise<FormState> {

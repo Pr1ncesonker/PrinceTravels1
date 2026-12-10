@@ -252,14 +252,29 @@ export async function importExternalImages(_: FormState): Promise<FormState> {
   const moved = new Map<string, string>();
   let failed = 0;
 
+  // Only fetch ordinary public websites, never this server or a private network.
+  function isPublicUrl(raw: string) {
+    try {
+      const u = new URL(raw);
+      if (u.protocol !== "https:" && u.protocol !== "http:") return false;
+      const h = u.hostname.toLowerCase();
+      if (h === "localhost" || h.endsWith(".local") || h.endsWith(".internal") || h.includes(":")) return false;
+      if (/^(0|10|127)\./.test(h) || /^169\.254\./.test(h) || /^192\.168\./.test(h) || /^172\.(1[6-9]|2\d|3[01])\./.test(h)) return false;
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   async function move(url: string | null): Promise<string | null> {
-    if (!url || url.includes(ownPrefix) || !/^https?:\/\//.test(url)) return url;
+    if (!url || url.includes(ownPrefix) || !isPublicUrl(url)) return url;
     if (moved.has(url)) return moved.get(url)!;
     try {
-      const res = await fetch(url, { signal: AbortSignal.timeout(20000) });
+      const res = await fetch(url, { signal: AbortSignal.timeout(20000), redirect: "error" });
       const type = res.headers.get("content-type") ?? "";
       if (!res.ok || !type.startsWith("image/")) throw new Error(`HTTP ${res.status}`);
       const body = new Uint8Array(await res.arrayBuffer());
+      if (body.byteLength > 5 * 1024 * 1024) throw new Error("too large");
       const name = (new URL(url).pathname.split("/").pop() || "image").replace(/[^a-zA-Z0-9._-]/g, "-");
       const path = `imported/${Date.now()}-${name}`;
       const { error } = await supabase!.storage.from("media").upload(path, body, { contentType: type, cacheControl: "31536000" });

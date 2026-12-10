@@ -32,3 +32,11 @@ export function formatDuration(days: number) {
   if (days <= 1) return "1 Day";
   return `${days}D/${days - 1}N`;
 }
+
+// Only allow redirects to a path on this site: "/x" yes; "//evil.com", "/\\evil.com" or "https://…" no.
+export function safePath(value: string | null | undefined, fallback = "/") {
+  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\") || /[\u0000-\u001f]/.test(value)) {
+    return fallback;
+  }
+  return value;
+}

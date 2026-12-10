@@ -9,6 +9,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function submitEnquiry(_: FormState, formData: FormData): Promise<FormState> {
   const supabase = await createClient();
   if (!supabase) return { error: "The database is not connected yet." };
+  // Hidden field only bots fill in: pretend it worked and store nothing.
+  if (String(formData.get("website") ?? "")) return { success: "Thanks! Our travel expert will contact you within 24 hours." };
 
   const name = String(formData.get("name") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim();
@@ -36,7 +38,7 @@ export async function submitEnquiry(_: FormState, formData: FormData): Promise<F
     travellers,
     user_id: user?.id ?? null,
   });
-  if (error) return { error: "We couldn't send your enquiry. Please try again." };
+  if (error) return { error: error.code === "P0001" ? error.message : "We couldn't send your enquiry. Please try again." };
   if (user) revalidatePath("/account");
   return { success: "Thanks! Our travel expert will contact you within 24 hours." };
 }
@@ -44,9 +46,11 @@ export async function submitEnquiry(_: FormState, formData: FormData): Promise<F
 export async function subscribe(_: FormState, formData: FormData): Promise<FormState> {
   const supabase = await createClient();
   if (!supabase) return { error: "The database is not connected yet." };
+  if (String(formData.get("website") ?? "")) return { success: "You're subscribed. Watch your inbox for travel deals!" };
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   if (!EMAIL_RE.test(email)) return { error: "Enter a valid email." };
   const { error } = await supabase.from("newsletter_subscribers").insert({ email });
+  if (error && error.code === "P0001") return { error: error.message };
   if (error && error.code !== "23505") return { error: "Something went wrong. Try again." };
   return { success: "You're subscribed. Watch your inbox for travel deals!" };
 }
